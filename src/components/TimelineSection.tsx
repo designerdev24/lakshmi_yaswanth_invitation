@@ -1,14 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, MapPin, Calendar, ZoomIn } from 'lucide-react';
-
-const getGraphemes = (str: string): string[] => {
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    const segmenter = new Intl.Segmenter('te', { granularity: 'grapheme' });
-    return Array.from(segmenter.segment(str), (s) => s.segment);
-  }
-  return str.split('');
-};
+import { getGraphemes, getWordGraphemes } from '../utils/graphemes';
 
 interface TimelineItemData {
   id: string;
@@ -23,68 +16,81 @@ interface TimelineItemData {
   isoEnd?: string;
 }
 
-const VENUE_MAP_URL = 'https://maps.app.goo.gl/3XyUUTV83urCTdedA';
+const VENUE_MAP_URL =
+  'https://www.google.com/maps/search/?api=1&query=Kapu+Kalyana+Mandapam+Bhavani+Nagar+RR+Nagar+Kakinada';
+const BRIDE_RESIDENCE_MAP_URL =
+  'https://www.google.com/maps/search/?api=1&query=Kakinada+Andhra+Pradesh';
 
 const TIMELINE_EVENTS: TimelineItemData[] = [
   {
-    id: 'pellikoduku',
-    date: '16-08-2026',
-    time: 'ఉ.గం. 06:35 ని. లకు',
-    title: 'పెళ్లికొడుకు',
-    venueLabel: 'వేదిక:',
-    addressLines: ['పెళ్లికుమారుని', 'స్వగృహమునందు'],
-    image: '/assets/Timeline Pellikoduku.png',
-    mapUrl: VENUE_MAP_URL,
-    isoStart: '20260816T010500Z',
-    isoEnd: '20260816T040500Z',
-  },
-  {
     id: 'pellikoothuru',
-    date: '16-08-2026',
-    time: 'ఉ.గం. 07:42 ని. లకు',
+    date: '20-12-2026',
+    time: 'ఉ.గం. 09:16 ని.లకు',
     title: 'పెళ్లికూతురు',
     venueLabel: 'వేదిక:',
-    addressLines: ['పెళ్లికుమార్తె', 'స్వగృహమునందు'],
+    addressLines: ['పెళ్లికుమార్తె స్వగృహమునందు,', 'కాకినాడ.'],
     image: '/assets/Timeline Pellikoothuru.png',
-    mapUrl: VENUE_MAP_URL,
-    isoStart: '20260816T021200Z',
-    isoEnd: '20260816T051200Z',
+    mapUrl: BRIDE_RESIDENCE_MAP_URL,
+    isoStart: '20261220T034600Z',
+    isoEnd: '20261220T064600Z',
   },
   {
-    id: 'haldhi',
-    date: '18-08-2026',
-    time: 'రా.గం. 07:00 ని. లకు',
-    title: 'హల్దీ వేడుక',
+    id: 'haldi',
+    date: '21-12-2026',
+    time: 'ఉ.గం. 07:00 ని.ల నుండి',
+    title: 'హల్దీ',
     venueLabel: 'వేదిక:',
-    addressLines: ['పెళ్లికుమారుని', 'స్వగృహమునందు'],
-    image: '/assets/Timeline Haldhi.png',
-    mapUrl: VENUE_MAP_URL,
-    isoStart: '20260818T133000Z',
-    isoEnd: '20260818T163000Z',
+    addressLines: ['పెళ్లికుమార్తె స్వగృహమునందు,', 'కాకినాడ.'],
+    image: '/assets/Timeline_haldi.png',
+    mapUrl: BRIDE_RESIDENCE_MAP_URL,
+    isoStart: '20261221T013000Z',
+    isoEnd: '20261221T043000Z',
   },
   {
-    id: 'sumuhurtham',
-    date: '24-08-2026',
-    time: 'ఉ.గం. 04:35 ని. లకు',
-    title: 'సుముహూర్తం',
+    id: 'mehandi',
+    date: '22-12-2026',
+    time: 'సా.గం. 06:00 ని.ల నుండి',
+    title: 'మెహందీ',
     venueLabel: 'వేదిక:',
-    addressLines: ['కెవిఆర్ కన్వెన్షన్,', 'సర్వవరం జంక్షన్,', 'కాకినాడ.'],
-    image: '/assets/Timeline Sumuhurtham.png',
-    mapUrl: VENUE_MAP_URL,
-    isoStart: '20260823T230500Z',
-    isoEnd: '20260824T020500Z',
+    addressLines: ['పెళ్లికుమార్తె స్వగృహమునందు,', 'కాకినాడ.'],
+    image: '/assets/Timeline_mehendi.png',
+    mapUrl: BRIDE_RESIDENCE_MAP_URL,
+    isoStart: '20261222T123000Z',
+    isoEnd: '20261222T153000Z',
   },
   {
     id: 'reception',
-    date: '25-08-2026',
-    time: 'రా.గం. 07:00 ని. లకు',
+    date: '23-12-2026',
+    time: 'సా.గం. 06:00 ని.ల నుండి',
     title: 'రిసెప్షన్',
     venueLabel: 'వేదిక:',
-    addressLines: ['కెవిఆర్ కన్వెన్షన్,', 'సర్వవరం జంక్షన్,', 'కాకినాడ.'],
+    addressLines: [
+      'కాపు కళ్యాణ మండపము,',
+      'రోడ్ నెం. 3, భవానీనగర్,',
+      'ఎన్.ఎఫ్.సి.ఎల్. రోడ్,',
+      'ఆర్.ఆర్.నగర్, కాకినాడ.',
+    ],
     image: '/assets/Timeline Reception.png',
     mapUrl: VENUE_MAP_URL,
-    isoStart: '20260825T133000Z',
-    isoEnd: '20260825T163000Z',
+    isoStart: '20261223T123000Z',
+    isoEnd: '20261223T153000Z',
+  },
+  {
+    id: 'sumuhurtham',
+    date: '24-12-2026',
+    time: 'తె.జా. 03:16 ని.లకు',
+    title: 'సుముహూర్తం',
+    venueLabel: 'వేదిక:',
+    addressLines: [
+      'కాపు కళ్యాణ మండపము,',
+      'రోడ్ నెం. 3, భవానీనగర్,',
+      'ఎన్.ఎఫ్.సి.ఎల్. రోడ్,',
+      'ఆర్.ఆర్.నగర్, కాకినాడ.',
+    ],
+    image: '/assets/Timeline Sumuhurtham.png',
+    mapUrl: VENUE_MAP_URL,
+    isoStart: '20261223T214600Z',
+    isoEnd: '20261224T004600Z',
   },
 ];
 
@@ -126,7 +132,7 @@ const TimelineItem: React.FC<{
 }> = ({ item, index, onSelect }) => {
   const dateChars = getGraphemes(item.date);
   const timeChars = getGraphemes(item.time);
-  const titleChars = getGraphemes(item.title);
+  const titleWords = getWordGraphemes(item.title);
   const venueLabelChars = getGraphemes(item.venueLabel);
 
   return (
@@ -183,18 +189,22 @@ const TimelineItem: React.FC<{
         </h4>
 
         {/* Event Title */}
-        <h2 className="font-noto-telugu text-xl sm:text-3xl md:text-4xl text-[#006B55] font-bold leading-snug flex flex-wrap pt-0.5">
-          {titleChars.map((char, i) => (
-            <motion.span
-              key={`t-${index}-${i}`}
-              initial={{ opacity: 0, y: 10, scale: 0.9, filter: 'blur(4px)' }}
-              whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: 0.5 + i * 0.05 }}
-              className="inline-block paint-order-stroke [-webkit-text-stroke:2px_#ffffff]"
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </motion.span>
+        <h2 className="font-noto-telugu text-xl sm:text-3xl md:text-4xl text-[#006B55] font-bold leading-snug flex flex-wrap gap-x-[0.25em] pt-0.5">
+          {titleWords.map((word, wIdx) => (
+            <span key={`tw-${index}-${wIdx}`} className="inline-flex whitespace-nowrap">
+              {word.chars.map(({ char, index: i }) => (
+                <motion.span
+                  key={`t-${index}-${i}`}
+                  initial={{ opacity: 0, y: 10, scale: 0.9, filter: 'blur(4px)' }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: 0.5 + i * 0.05 }}
+                  className="inline-block paint-order-stroke [-webkit-text-stroke:2px_#ffffff]"
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </span>
           ))}
         </h2>
 
@@ -217,20 +227,24 @@ const TimelineItem: React.FC<{
         {/* Venue Address */}
         <div className="font-noto-telugu text-xs sm:text-sm text-[#006B55] font-semibold leading-tight space-y-0.5">
           {item.addressLines.map((line, lineIdx) => {
-            const lineChars = getGraphemes(line);
+            const lineWords = getWordGraphemes(line);
             return (
-              <div key={`al-${index}-${lineIdx}`} className="flex flex-wrap">
-                {lineChars.map((char, i) => (
-                  <motion.span
-                    key={`alc-${index}-${lineIdx}-${i}`}
-                    initial={{ opacity: 0, y: 4, filter: 'blur(3px)' }}
-                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.25, delay: 0.75 + lineIdx * 0.15 + i * 0.02 }}
-                    className="inline-block paint-order-stroke [-webkit-text-stroke:1.5px_#ffffff]"
-                  >
-                    {char === ' ' ? '\u00A0' : char}
-                  </motion.span>
+              <div key={`al-${index}-${lineIdx}`} className="flex flex-wrap gap-x-[0.25em]">
+                {lineWords.map((word, wIdx) => (
+                  <span key={`alw-${index}-${lineIdx}-${wIdx}`} className="inline-flex whitespace-nowrap">
+                    {word.chars.map(({ char, index: i }) => (
+                      <motion.span
+                        key={`alc-${index}-${lineIdx}-${i}`}
+                        initial={{ opacity: 0, y: 4, filter: 'blur(3px)' }}
+                        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.25, delay: 0.75 + lineIdx * 0.15 + i * 0.02 }}
+                        className="inline-block paint-order-stroke [-webkit-text-stroke:1.5px_#ffffff]"
+                      >
+                        {char}
+                      </motion.span>
+                    ))}
+                  </span>
                 ))}
               </div>
             );
@@ -310,7 +324,7 @@ export const TimelineSection: React.FC = () => {
       </motion.div>
 
       {/* Main Timeline Content */}
-      <div className="relative z-20 w-full max-w-xl mx-auto px-3 sm:px-4 pt-8 sm:pt-12 pb-20 sm:pb-28 flex flex-col items-center">
+      <div className="relative z-20 w-full max-w-xl mx-auto px-3 sm:px-4 pt-8 sm:pt-12 pb-80 sm:pb-[340px] flex flex-col items-center">
         {/* Header: కార్యక్రమాలు */}
         <h2 className="font-dhurjati text-[42px] sm:text-5xl md:text-6xl text-[#006B55] font-bold leading-tight tracking-wider flex justify-center flex-wrap mb-4 sm:mb-8 text-center">
           {headerTitle.map((char, index) => (
@@ -420,7 +434,7 @@ export const TimelineSection: React.FC = () => {
               <button
                 onClick={() => setSelectedEvent(null)}
                 className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 p-2 rounded-full bg-white/80 hover:bg-white text-[#AC1619] shadow-md border border-[#D4AF37] transition-all hover:scale-105 active:scale-95 focus:outline-none"
-                aria-label="Close modal"
+                aria-label="మూసివేయండి"
               >
                 <X className="w-5 h-5" />
               </button>

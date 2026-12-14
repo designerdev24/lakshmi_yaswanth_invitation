@@ -1,19 +1,13 @@
 import React from 'react';
 import { motion } from 'motion/react';
-
-const getGraphemes = (str: string): string[] => {
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    const segmenter = new Intl.Segmenter('te', { granularity: 'grapheme' });
-    return Array.from(segmenter.segment(str), (s) => s.segment);
-  }
-  return str.split('');
-};
+import { getGraphemes } from '../utils/graphemes';
 
 interface HeroProps {
   onThoranamLoaded?: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onThoranamLoaded }) => {
+  const word1 = getGraphemes('గ్రంధి');
   const word2 = getGraphemes('వారి');
   const word3 = getGraphemes('వివాహ ఆహ్వానం');
 
@@ -74,19 +68,24 @@ export const Hero: React.FC<HeroProps> = ({ onThoranamLoaded }) => {
 
         {/* 5. Text Sequence: Letter-by-Letter Animations */}
         <div className="flex flex-col items-center justify-center text-center">
-          {/* Word 1: కోలా (SVG Asset from assets folder - moved down by 12px) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85, y: 15 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 2.0, ease: 'easeOut' }}
-            className="flex justify-center mb-0.5 mt-[12px]"
-          >
-            <img
-              src="/assets/కోలా.svg"
-              alt="కోలా"
-              className="w-24 sm:w-32 md:w-36 h-auto object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.15)]"
-            />
-          </motion.div>
+          {/* Word 1: గ్రంధి */}
+          <h1 className="font-dhurjati text-4xl sm:text-5xl md:text-6xl text-[#DF0038] font-normal tracking-wide leading-tight flex justify-center flex-wrap paint-order-stroke [-webkit-text-stroke:3px_#ffffff] drop-shadow-[0_2px_4px_rgba(0,0,0,0.15)] mt-[12px] mb-0.5">
+            {word1.map((char, index) => (
+              <motion.span
+                key={`w1-${index}`}
+                initial={{ opacity: 0, scale: 0.85, y: 15 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  delay: 2.0 + index * 0.1,
+                  ease: 'easeOut',
+                }}
+                className="inline-block"
+              >
+                {char === ' ' ? '\u00A0' : char}
+              </motion.span>
+            ))}
+          </h1>
 
           {/* Word 2: వారి (Font: Ramabhadra) - Color #04230F - moved up by 6px */}
           <h2 className="font-ramabhadra text-xl sm:text-2xl md:text-3xl text-[#04230F] font-semibold tracking-wider leading-none mb-3 sm:mb-4 -mt-[5px] flex justify-center flex-wrap">

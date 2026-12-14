@@ -96,13 +96,11 @@ export const Splash: React.FC<SplashProps> = ({ onEnter }) => {
           || శ్రీ రస్తు • శుభమస్తు • అవిఘ్నమస్తు ||
         </p>
 
-        {/* Word 1: కోలా */}
+        {/* Word 1: గ్రంధి */}
         <div className="flex justify-center mb-1">
-          <img
-            src="/assets/కోలా.svg"
-            alt="కోలా"
-            className="w-28 sm:w-32 h-auto object-contain drop-shadow-sm"
-          />
+          <h1 className="font-dhurjati text-5xl sm:text-6xl text-[#DF0038] font-normal tracking-wide leading-tight paint-order-stroke [-webkit-text-stroke:3px_#ffffff] drop-shadow-[0_2px_4px_rgba(0,0,0,0.15)]">
+            గ్రంధి
+          </h1>
         </div>
 
         <h2 className="font-ramabhadra text-xl sm:text-2xl text-[#04230F] font-semibold tracking-wider mb-8">

@@ -1,20 +1,13 @@
 import React from 'react';
 import { motion } from 'motion/react';
-
-const getGraphemes = (str: string): string[] => {
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    const segmenter = new Intl.Segmenter('te', { granularity: 'grapheme' });
-    return Array.from(segmenter.segment(str), (s) => s.segment);
-  }
-  return str.split('');
-};
+import { getGraphemes, getWordGraphemes } from '../utils/graphemes';
 
 export const BrideIntro: React.FC = () => {
   const line1 = getGraphemes('వధువు');
   const line2Part1 = getGraphemes('చి.ల.సౌ.');
-  const line2Part2 = getGraphemes('శ్రావణి');
-  const line3 = getGraphemes('శ్రీ కోలా వెంకటరమణ &');
-  const line4 = getGraphemes('శ్రీమతి జనకమ్మ ల ఏకైక కుమార్తె.');
+  const line2Part2Words = getWordGraphemes('లక్ష్మి శివ దీప్తి');
+  const line3Words = getWordGraphemes('శ్రీ గ్రంధి శ్రీనివాస్ &');
+  const line4Words = getWordGraphemes('శ్రీమతి పద్మ సుధారాణి గార్ల ఏకైక పుత్రిక.');
 
   return (
     <section className="relative min-h-screen w-full flex flex-col justify-between items-center overflow-hidden bg-[#E9E5E1] select-none snap-start snap-always">
@@ -54,7 +47,7 @@ export const BrideIntro: React.FC = () => {
         >
           <img
             src="/assets/Bride.png"
-            alt="Bride Sravani"
+            alt="వధువు లక్ష్మి శివ దీప్తి"
             className="w-48 h-48 sm:w-60 sm:h-60 md:w-64 md:h-64 object-contain drop-shadow-2xl"
           />
         </motion.div>
@@ -81,7 +74,7 @@ export const BrideIntro: React.FC = () => {
             ))}
           </h3>
 
-          {/* Text 2: చి.ల.సౌ. శ్రావణి */}
+          {/* Text 2: చి.ల.సౌ. లక్ష్మి శివ దీప్తి */}
           <div className="flex items-baseline justify-center gap-2 sm:gap-3 flex-wrap my-1 sm:my-2">
             {/* చి.ల.సౌ. */}
             <span className="font-noto-telugu text-lg sm:text-xl md:text-2xl text-[#AC1619] font-bold leading-none tracking-normal flex justify-center paint-order-stroke [-webkit-text-stroke:2.5px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
@@ -103,66 +96,78 @@ export const BrideIntro: React.FC = () => {
               ))}
             </span>
 
-            {/* శ్రావణి */}
-            <h2 className="font-ramabhadra text-4xl sm:text-6xl md:text-7xl text-[#AC1619] font-normal leading-none tracking-wider flex justify-center paint-order-stroke [-webkit-text-stroke:4px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-              {line2Part2.map((char, index) => (
-                <motion.span
-                  key={`l2p2-${index}`}
-                  initial={{ opacity: 0, y: 20, scale: 0.8, filter: 'blur(6px)' }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.45,
-                    delay: 1.4 + index * 0.1,
-                    ease: 'easeOut',
-                  }}
-                  className="inline-block"
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </motion.span>
+            {/* లక్ష్మి శివ దీప్తి */}
+            <h2 className="font-ramabhadra text-3xl sm:text-4xl md:text-5xl text-[#AC1619] font-normal leading-tight tracking-wide flex justify-center flex-wrap gap-x-[0.25em] paint-order-stroke [-webkit-text-stroke:4px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+              {line2Part2Words.map((word, wIdx) => (
+                <span key={`l2p2-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                  {word.chars.map(({ char, index }) => (
+                    <motion.span
+                      key={`l2p2-${index}`}
+                      initial={{ opacity: 0, y: 20, scale: 0.8, filter: 'blur(6px)' }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.45,
+                        delay: 1.4 + index * 0.06,
+                        ease: 'easeOut',
+                      }}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
               ))}
             </h2>
           </div>
 
-          {/* Text 3 & 4: శ్రీ కోలా వెంకటరమణ & శ్రీమతి జనకమ్మ ల ఏకైక కుమార్తె. */}
-          <div className="font-noto-telugu text-base sm:text-xl md:text-2xl text-[#009174] font-semibold leading-relaxed tracking-normal space-y-1 paint-order-stroke [-webkit-text-stroke:2.5px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-            {/* Line 3: శ్రీ కోలా వెంకటరమణ & */}
-            <div className="flex justify-center flex-wrap">
-              {line3.map((char, index) => (
-                <motion.span
-                  key={`l3-${index}`}
-                  initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.35,
-                    delay: 1.8 + index * 0.04,
-                    ease: 'easeOut',
-                  }}
-                  className="inline-block"
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </motion.span>
+          {/* Text 3 & 4: శ్రీ గ్రంధి శ్రీనివాస్ & శ్రీమతి పద్మ సుధారాణి గార్ల ఏకైక పుత్రిక. */}
+          <div className="font-noto-telugu text-base sm:text-lg md:text-xl text-[#009174] font-semibold leading-relaxed tracking-normal space-y-1 paint-order-stroke [-webkit-text-stroke:2.5px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+            {/* Line 3: శ్రీ గ్రంధి శ్రీనివాస్ & */}
+            <div className="flex justify-center flex-wrap gap-x-[0.28em]">
+              {line3Words.map((word, wIdx) => (
+                <span key={`l3-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                  {word.chars.map(({ char, index }) => (
+                    <motion.span
+                      key={`l3-${index}`}
+                      initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.35,
+                        delay: 1.8 + index * 0.04,
+                        ease: 'easeOut',
+                      }}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
               ))}
             </div>
 
-            {/* Line 4: శ్రీమతి జనకమ్మ ల ఏకైక కుమార్తె. */}
-            <div className="flex justify-center flex-wrap">
-              {line4.map((char, index) => (
-                <motion.span
-                  key={`l4-${index}`}
-                  initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.35,
-                    delay: 2.2 + index * 0.03,
-                    ease: 'easeOut',
-                  }}
-                  className="inline-block"
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </motion.span>
+            {/* Line 4: శ్రీమతి పద్మ సుధారాణి గార్ల ఏకైక పుత్రిక. */}
+            <div className="flex justify-center flex-wrap gap-x-[0.28em]">
+              {line4Words.map((word, wIdx) => (
+                <span key={`l4-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                  {word.chars.map(({ char, index }) => (
+                    <motion.span
+                      key={`l4-${index}`}
+                      initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.35,
+                        delay: 2.2 + index * 0.03,
+                        ease: 'easeOut',
+                      }}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
               ))}
             </div>
           </div>

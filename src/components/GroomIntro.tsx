@@ -1,20 +1,13 @@
 import React from 'react';
 import { motion } from 'motion/react';
-
-const getGraphemes = (str: string): string[] => {
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    const segmenter = new Intl.Segmenter('te', { granularity: 'grapheme' });
-    return Array.from(segmenter.segment(str), (s) => s.segment);
-  }
-  return str.split('');
-};
+import { getGraphemes, getWordGraphemes } from '../utils/graphemes';
 
 export const GroomIntro: React.FC = () => {
   const line1 = getGraphemes('వరుడు');
   const line2Part1 = getGraphemes('చి.');
-  const line2Part2 = getGraphemes('కార్తికేయ');
-  const line3 = getGraphemes('శ్రీ మురమళ్ళ శ్రీపతి &');
-  const line4 = getGraphemes('శ్రీమతి నూకరత్నం ల ద్వితీయ కుమారుడు.');
+  const line2Part2Words = getWordGraphemes('యశ్వంత్ సాయి కిశోర్');
+  const line3Words = getWordGraphemes('నర్సీపట్నం వాస్తవ్యులు శ్రీ అల్ల నరసింహారావు &');
+  const line4Words = getWordGraphemes('శ్రీమతి పద్మావతి గార్ల ఏకైక పుత్రుడు.');
 
   return (
     <section className="relative min-h-screen w-full flex flex-col justify-between items-center overflow-hidden bg-[#E9E5E1] select-none snap-start snap-always">
@@ -54,7 +47,7 @@ export const GroomIntro: React.FC = () => {
         >
           <img
             src="/assets/Groom.png"
-            alt="Groom Karthikeya"
+            alt="వరుడు యశ్వంత్ సాయి కిశోర్"
             className="w-48 h-48 sm:w-60 sm:h-60 md:w-64 md:h-64 object-contain drop-shadow-2xl"
           />
         </motion.div>
@@ -81,7 +74,7 @@ export const GroomIntro: React.FC = () => {
             ))}
           </h3>
 
-          {/* Text 2: చి. కార్తికేయ */}
+          {/* Text 2: చి. యశ్వంత్ సాయి కిశోర్ */}
           <div className="flex items-baseline justify-center gap-2 sm:gap-3 flex-wrap my-1 sm:my-2">
             {/* చి. */}
             <span className="font-noto-telugu text-lg sm:text-xl md:text-2xl text-[#AC1619] font-bold leading-none tracking-normal flex justify-center paint-order-stroke [-webkit-text-stroke:2.5px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
@@ -103,66 +96,78 @@ export const GroomIntro: React.FC = () => {
               ))}
             </span>
 
-            {/* కార్తికేయ */}
-            <h2 className="font-ramabhadra text-4xl sm:text-6xl md:text-7xl text-[#AC1619] font-normal leading-none tracking-wider flex justify-center paint-order-stroke [-webkit-text-stroke:4px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-              {line2Part2.map((char, index) => (
-                <motion.span
-                  key={`g-l2p2-${index}`}
-                  initial={{ opacity: 0, y: 20, scale: 0.8, filter: 'blur(6px)' }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.45,
-                    delay: 1.3 + index * 0.08,
-                    ease: 'easeOut',
-                  }}
-                  className="inline-block"
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </motion.span>
+            {/* యశ్వంత్ సాయి కిశోర్ */}
+            <h2 className="font-ramabhadra text-3xl sm:text-4xl md:text-5xl text-[#AC1619] font-normal leading-tight tracking-wide flex justify-center flex-wrap gap-x-[0.25em] paint-order-stroke [-webkit-text-stroke:4px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+              {line2Part2Words.map((word, wIdx) => (
+                <span key={`g-l2p2-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                  {word.chars.map(({ char, index }) => (
+                    <motion.span
+                      key={`g-l2p2-${index}`}
+                      initial={{ opacity: 0, y: 20, scale: 0.8, filter: 'blur(6px)' }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.45,
+                        delay: 1.3 + index * 0.05,
+                        ease: 'easeOut',
+                      }}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
               ))}
             </h2>
           </div>
 
-          {/* Text 3 & 4: శ్రీ మురమళ్ళ శ్రీపతి & శ్రీమతి నూకరత్నం ల ద్వితీయ కుమారుడు. */}
-          <div className="font-noto-telugu text-base sm:text-xl md:text-2xl text-[#009174] font-semibold leading-relaxed tracking-normal space-y-1 paint-order-stroke [-webkit-text-stroke:2.5px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-            {/* Line 3: శ్రీ మురమళ్ళ శ్రీపతి & */}
-            <div className="flex justify-center flex-wrap">
-              {line3.map((char, index) => (
-                <motion.span
-                  key={`g-l3-${index}`}
-                  initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.35,
-                    delay: 1.8 + index * 0.04,
-                    ease: 'easeOut',
-                  }}
-                  className="inline-block"
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </motion.span>
+          {/* Text 3 & 4: నర్సీపట్నం వాస్తవ్యులు శ్రీ అల్ల నరసింహారావు & శ్రీమతి పద్మావతి గార్ల ఏకైక పుత్రుడు. */}
+          <div className="font-noto-telugu text-base sm:text-lg md:text-xl text-[#009174] font-semibold leading-relaxed tracking-normal space-y-1 paint-order-stroke [-webkit-text-stroke:2.5px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+            {/* Line 3: నర్సీపట్నం వాస్తవ్యులు శ్రీ అల్ల నరసింహారావు & */}
+            <div className="flex justify-center flex-wrap gap-x-[0.28em]">
+              {line3Words.map((word, wIdx) => (
+                <span key={`g-l3-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                  {word.chars.map(({ char, index }) => (
+                    <motion.span
+                      key={`g-l3-${index}`}
+                      initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.35,
+                        delay: 1.8 + index * 0.03,
+                        ease: 'easeOut',
+                      }}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
               ))}
             </div>
 
-            {/* Line 4: శ్రీమతి నూకరత్నం ల ద్వితీయ కుమారుడు. */}
-            <div className="flex justify-center flex-wrap">
-              {line4.map((char, index) => (
-                <motion.span
-                  key={`g-l4-${index}`}
-                  initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.35,
-                    delay: 2.2 + index * 0.03,
-                    ease: 'easeOut',
-                  }}
-                  className="inline-block"
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </motion.span>
+            {/* Line 4: శ్రీమతి పద్మావతి గార్ల ఏకైక పుత్రుడు. */}
+            <div className="flex justify-center flex-wrap gap-x-[0.28em]">
+              {line4Words.map((word, wIdx) => (
+                <span key={`g-l4-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                  {word.chars.map(({ char, index }) => (
+                    <motion.span
+                      key={`g-l4-${index}`}
+                      initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.35,
+                        delay: 2.2 + index * 0.03,
+                        ease: 'easeOut',
+                      }}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
               ))}
             </div>
           </div>

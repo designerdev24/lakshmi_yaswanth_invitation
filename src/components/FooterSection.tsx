@@ -1,18 +1,11 @@
 import React from 'react';
 import { motion } from 'motion/react';
-
-const getGraphemes = (str: string): string[] => {
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    const segmenter = new Intl.Segmenter('te', { granularity: 'grapheme' });
-    return Array.from(segmenter.segment(str), (s) => s.segment);
-  }
-  return str.split('');
-};
+import { getGraphemes, getWordGraphemes } from '../utils/graphemes';
 
 export const FooterSection: React.FC = () => {
   const headerTitle = getGraphemes('మీ ఆగమనాభిలాషులు');
-  const name1 = getGraphemes('శ్రీ కోలా వెంకటరమణ');
-  const name2 = getGraphemes('జనకమ్మ');
+  const name1Words = getWordGraphemes('శ్రీ గ్రంధి శ్రీనివాస్');
+  const name2Words = getWordGraphemes('శ్రీమతి పద్మ సుధారాణి');
 
   return (
     <section className="relative min-h-screen w-full flex flex-col justify-between items-center overflow-hidden bg-[#E9E5E1] select-none snap-start snap-always">
@@ -79,43 +72,51 @@ export const FooterSection: React.FC = () => {
 
         {/* Host Names */}
         <div className="flex flex-col items-center justify-center space-y-1 sm:space-y-2 mb-4">
-          {/* Name 1: శ్రీ కోలా వెంకటరమణ */}
-          <h3 className="font-ramabhadra text-2xl sm:text-4xl md:text-5xl text-[#AC1619] font-normal leading-tight tracking-wide flex justify-center flex-wrap paint-order-stroke [-webkit-text-stroke:3px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-            {name1.map((char, index) => (
-              <motion.span
-                key={`f-n1-${index}`}
-                initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.4,
-                  delay: 1.0 + index * 0.05,
-                  ease: 'easeOut',
-                }}
-                className="inline-block"
-              >
-                {char === ' ' ? '\u00A0' : char}
-              </motion.span>
+          {/* Name 1: శ్రీ గ్రంధి శ్రీనివాస్ */}
+          <h3 className="font-ramabhadra text-2xl sm:text-4xl md:text-5xl text-[#AC1619] font-normal leading-tight tracking-wide flex justify-center flex-wrap gap-x-[0.25em] paint-order-stroke [-webkit-text-stroke:3px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+            {name1Words.map((word, wIdx) => (
+              <span key={`f-n1-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                {word.chars.map(({ char, index }) => (
+                  <motion.span
+                    key={`f-n1-${index}`}
+                    initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
+                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.4,
+                      delay: 1.0 + index * 0.05,
+                      ease: 'easeOut',
+                    }}
+                    className="inline-block"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
             ))}
           </h3>
 
-          {/* Name 2: జనకమ్మ */}
-          <h3 className="font-ramabhadra text-2xl sm:text-4xl md:text-5xl text-[#AC1619] font-normal leading-tight tracking-wide flex justify-center flex-wrap paint-order-stroke [-webkit-text-stroke:3px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-            {name2.map((char, index) => (
-              <motion.span
-                key={`f-n2-${index}`}
-                initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.4,
-                  delay: 1.5 + index * 0.06,
-                  ease: 'easeOut',
-                }}
-                className="inline-block"
-              >
-                {char === ' ' ? '\u00A0' : char}
-              </motion.span>
+          {/* Name 2: శ్రీమతి పద్మ సుధారాణి */}
+          <h3 className="font-ramabhadra text-2xl sm:text-4xl md:text-5xl text-[#AC1619] font-normal leading-tight tracking-wide flex justify-center flex-wrap gap-x-[0.25em] paint-order-stroke [-webkit-text-stroke:3px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+            {name2Words.map((word, wIdx) => (
+              <span key={`f-n2-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                {word.chars.map(({ char, index }) => (
+                  <motion.span
+                    key={`f-n2-${index}`}
+                    initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
+                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.4,
+                      delay: 1.5 + index * 0.06,
+                      ease: 'easeOut',
+                    }}
+                    className="inline-block"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
             ))}
           </h3>
         </div>
@@ -136,16 +137,22 @@ export const FooterSection: React.FC = () => {
           />
         </motion.div>
 
-        {/* Bottom Note (Well Wishers) in Small Letters */}
+        {/* Bottom Note (Blessings & Well Wishers) in Small Letters */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 2.1, ease: 'easeOut' }}
-          className="mt-2 sm:mt-4 px-4 py-3 sm:py-3.5 rounded-2xl bg-white/45 backdrop-blur-sm border border-[#D4AF37]/40 shadow-sm max-w-lg mx-auto"
+          className="mt-2 sm:mt-4 px-4 py-3 sm:py-3.5 rounded-2xl bg-white/45 backdrop-blur-sm border border-[#D4AF37]/40 shadow-sm max-w-lg mx-auto space-y-1.5"
         >
           <p className="font-noto-telugu text-xs sm:text-sm text-[#006B55] font-semibold leading-relaxed tracking-normal text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
-            శ్రీయుతులు వాడపల్లి గంగాధర శాస్త్రి, ప్రభల పరదేశి, మలపాక రామకృష్ణ,వాడపల్లి వేణుగోపాల్, వాడపల్లి లక్ష్మీగణేష్ మరియు బంధుమిత్రుల అభినందనలతో...
+            శ్రీ గ్రంధి వెంకట నాగేశ్వరరావు & కీ॥శే॥ శ్రీమతి లక్ష్మి సరోజిని గార్ల ఆశీస్సులతో
+          </p>
+          <p className="font-noto-telugu text-xs sm:text-sm text-[#006B55] font-semibold leading-relaxed tracking-normal text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+            బంధుమిత్రుల అభినందనలతో...
+          </p>
+          <p className="font-noto-telugu text-xs sm:text-sm text-[#AC1619] font-bold leading-relaxed tracking-normal text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+            గమనిక : కానుకలు స్వీకరించబడవు.
           </p>
         </motion.div>
       </div>

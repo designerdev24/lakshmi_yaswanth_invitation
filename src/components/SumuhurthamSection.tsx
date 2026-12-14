@@ -1,21 +1,15 @@
 import React from 'react';
 import { motion } from 'motion/react';
-
-const getGraphemes = (str: string): string[] => {
-  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-    const segmenter = new Intl.Segmenter('te', { granularity: 'grapheme' });
-    return Array.from(segmenter.segment(str), (s) => s.segment);
-  }
-  return str.split('');
-};
+import { getGraphemes, getWordGraphemes } from '../utils/graphemes';
 
 export const SumuhurthamSection: React.FC = () => {
   const title = getGraphemes('సుముహూర్తం');
-  const line2a = getGraphemes('స్వస్తిశ్రీ సోబకృత నామ సంవత్సర');
-  const line2b = getGraphemes('చైత్ర శుక్ల తిధియ');
-  const dateStr = getGraphemes('24-08-2026');
-  const timeStr = getGraphemes('ఉ.గం. 04:35 ని. లకు');
-  const lagnamStr = getGraphemes('వృషబ లగ్న పుష్కరాంశము నందు');
+  const line2aWords = getWordGraphemes('స్వస్తిశ్రీ చాంద్రమాన శ్రీ పరాభవ నామ సంవత్సర');
+  const line2bWords = getWordGraphemes('మార్గశిర మాస శుద్ధ పౌర్ణమి బుధవారము');
+  const dateStr = getGraphemes('23-12-2026');
+  const timeStrWords = getWordGraphemes('రా.గం. 03:16 ని.లకు');
+  const subTimeWords = getWordGraphemes('(తెల్లవారితే గురువారము 24-12-2026)');
+  const lagnamWords = getWordGraphemes('మృగశిర నక్షత్రయుక్త తులా లగ్న పుష్కరాంశ సుముహూర్తమున');
 
   return (
     <section className="relative min-h-screen w-full flex flex-col justify-between items-center overflow-hidden bg-[#E9E5E1] select-none snap-start snap-always">
@@ -67,47 +61,55 @@ export const SumuhurthamSection: React.FC = () => {
             ))}
           </h2>
 
-          {/* Line 2: స్వస్తిశ్రీ సోబకృత నామ సంవత్సర చైత్ర శుక్ల తిధియ (Noto Sans Telugu, medium, 006B55 color, stroke ffffff) */}
-          <div className="font-noto-telugu text-base sm:text-xl md:text-2xl text-[#006B55] font-medium leading-snug tracking-normal space-y-0.5 paint-order-stroke [-webkit-text-stroke:2px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-            <div className="flex justify-center flex-wrap">
-              {line2a.map((char, index) => (
-                <motion.span
-                  key={`l2a-${index}`}
-                  initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.35,
-                    delay: 0.9 + index * 0.03,
-                    ease: 'easeOut',
-                  }}
-                  className="inline-block"
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </motion.span>
+          {/* Line 2: స్వస్తిశ్రీ చాంద్రమాన శ్రీ పరాభవ నామ సంవత్సర మార్గశిర మాస శుద్ధ పౌర్ణమి బుధవారము */}
+          <div className="font-noto-telugu text-sm sm:text-lg md:text-xl text-[#006B55] font-medium leading-snug tracking-normal space-y-0.5 paint-order-stroke [-webkit-text-stroke:2px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+            <div className="flex justify-center flex-wrap gap-x-[0.28em]">
+              {line2aWords.map((word, wIdx) => (
+                <span key={`l2a-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                  {word.chars.map(({ char, index }) => (
+                    <motion.span
+                      key={`l2a-${index}`}
+                      initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.35,
+                        delay: 0.9 + index * 0.025,
+                        ease: 'easeOut',
+                      }}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
               ))}
             </div>
-            <div className="flex justify-center flex-wrap">
-              {line2b.map((char, index) => (
-                <motion.span
-                  key={`l2b-${index}`}
-                  initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.35,
-                    delay: 1.4 + index * 0.04,
-                    ease: 'easeOut',
-                  }}
-                  className="inline-block"
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </motion.span>
+            <div className="flex justify-center flex-wrap gap-x-[0.28em]">
+              {line2bWords.map((word, wIdx) => (
+                <span key={`l2b-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                  {word.chars.map(({ char, index }) => (
+                    <motion.span
+                      key={`l2b-${index}`}
+                      initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.35,
+                        delay: 1.4 + index * 0.03,
+                        ease: 'easeOut',
+                      }}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
               ))}
             </div>
           </div>
 
-          {/* Line 3: 24-08-2026 (Ramabhadra, Regular, AC1619 color, ffffff stroke) */}
+          {/* Line 3: 23-12-2026 (Ramabhadra, Regular, AC1619 color, ffffff stroke) */}
           <h3 className="font-ramabhadra text-4xl sm:text-6xl md:text-7xl text-[#AC1619] font-normal leading-none tracking-wider flex justify-center flex-wrap paint-order-stroke [-webkit-text-stroke:4px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)] pt-1">
             {dateStr.map((char, index) => (
               <motion.span
@@ -127,43 +129,75 @@ export const SumuhurthamSection: React.FC = () => {
             ))}
           </h3>
 
-          {/* Line 4: ఉ.గం. 04:35 ని. లకు (Noto Sans Telugu, SemiCondensedBold, AC1619 color, ffffff stroke) */}
-          <h4 className="font-noto-telugu text-xl sm:text-3xl md:text-4xl text-[#AC1619] font-bold leading-none tracking-wide flex justify-center flex-wrap paint-order-stroke [-webkit-text-stroke:3px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-            {timeStr.map((char, index) => (
-              <motion.span
-                key={`tm-${index}`}
-                initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.4,
-                  delay: 2.3 + index * 0.06,
-                  ease: 'easeOut',
-                }}
-                className="inline-block"
-              >
-                {char === ' ' ? '\u00A0' : char}
-              </motion.span>
+          {/* Line 4: రా.గం. 03:16 ని.లకు */}
+          <h4 className="font-noto-telugu text-xl sm:text-3xl md:text-4xl text-[#AC1619] font-bold leading-none tracking-wide flex justify-center flex-wrap gap-x-[0.25em] paint-order-stroke [-webkit-text-stroke:3px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+            {timeStrWords.map((word, wIdx) => (
+              <span key={`tm-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                {word.chars.map(({ char, index }) => (
+                  <motion.span
+                    key={`tm-${index}`}
+                    initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
+                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.4,
+                      delay: 2.3 + index * 0.05,
+                      ease: 'easeOut',
+                    }}
+                    className="inline-block"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
             ))}
           </h4>
 
-          {/* Line 5: వృషబ లగ్న పుష్కరాంశము నందు (Noto Sans Telugu, medium, 006B55 color, stroke ffffff) */}
-          <div className="font-noto-telugu text-base sm:text-xl md:text-2xl text-[#006B55] font-medium leading-normal tracking-normal flex justify-center flex-wrap paint-order-stroke [-webkit-text-stroke:2px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)] pt-0.5">
-            {lagnamStr.map((char, index) => (
-              <motion.span
-                key={`lgn-${index}`}
-                initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.35,
-                  delay: 2.8 + index * 0.04,
-                  ease: 'easeOut',
-                }}
-                className="inline-block"
-              >
-                {char === ' ' ? '\u00A0' : char}
-              </motion.span>
+          {/* Line 4b: (తెల్లవారితే గురువారము 24-12-2026) */}
+          <div className="font-noto-telugu text-sm sm:text-base md:text-lg text-[#AC1619] font-bold leading-snug tracking-normal flex justify-center flex-wrap gap-x-[0.28em] paint-order-stroke [-webkit-text-stroke:2px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+            {subTimeWords.map((word, wIdx) => (
+              <span key={`stm-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                {word.chars.map(({ char, index }) => (
+                  <motion.span
+                    key={`stm-${index}`}
+                    initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.35,
+                      delay: 2.6 + index * 0.03,
+                      ease: 'easeOut',
+                    }}
+                    className="inline-block"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
+            ))}
+          </div>
+
+          {/* Line 5: మృగశిర నక్షత్రయుక్త తులా లగ్న పుష్కరాంశ సుముహూర్తమున */}
+          <div className="font-noto-telugu text-sm sm:text-lg md:text-xl text-[#006B55] font-medium leading-normal tracking-normal flex justify-center flex-wrap gap-x-[0.28em] paint-order-stroke [-webkit-text-stroke:2px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)] pt-0.5">
+            {lagnamWords.map((word, wIdx) => (
+              <span key={`lgn-w-${wIdx}`} className="inline-flex whitespace-nowrap">
+                {word.chars.map(({ char, index }) => (
+                  <motion.span
+                    key={`lgn-${index}`}
+                    initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.35,
+                      delay: 2.9 + index * 0.025,
+                      ease: 'easeOut',
+                    }}
+                    className="inline-block"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
             ))}
           </div>
         </div>
