@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { LandingPortal } from './components/LandingPortal';
 import { FlowerShower } from './components/FlowerShower';
 import { HeroSection } from './components/HeroSection';
@@ -13,6 +13,8 @@ import { MusicPlayer } from './components/MusicPlayer';
 
 export default function App() {
   const [showLanding, setShowLanding] = useState(true);
+  const [revealMain, setRevealMain] = useState(false);
+  const [heroAnimate, setHeroAnimate] = useState(false);
   const [playMusic, setPlayMusic] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -22,13 +24,21 @@ export default function App() {
     restDelta: 0.001,
   });
 
-  const handleOpenInvitation = () => {
-    setShowLanding(false);
+  const handleStartOpen = () => {
+    setRevealMain(true);
     setPlayMusic(true);
+    // Start Hero entrance sequence just as UBG/BBG cross-fade opens into Hero
+    window.setTimeout(() => {
+      setHeroAnimate(true);
+    }, 850);
+  };
+
+  const handleCompleteOpen = () => {
+    setShowLanding(false);
   };
 
   return (
-    <div className="relative w-full min-h-screen bg-[#0B4F30] text-white overflow-x-hidden">
+    <div className="relative w-full min-h-screen bg-[#466D13] text-white overflow-x-hidden">
       {/* Top Gold Foil Scroll Progress Indicator */}
       {!showLanding && (
         <motion.div
@@ -37,23 +47,23 @@ export default function App() {
         />
       )}
 
-      {/* Interactive 3D Banana-Leaf & Garland Landing Gate */}
-      <AnimatePresence mode="wait">
-        {showLanding && <LandingPortal onOpen={handleOpenInvitation} />}
-      </AnimatePresence>
-
-      {/* Main Festive English Wedding Invitation */}
-      {!showLanding && (
+      {/* Main Wedding Invitation (Revealed smoothly underneath as UBG & BBG dissolve) */}
+      {revealMain && (
         <motion.main
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          transition={{ duration: 1.0, ease: 'easeOut' }}
           className="relative w-full"
         >
-          {/* Ambient Falling Rose, Gold, Marigold & Jasmine Petals */}
-          <FlowerShower count={24} className="fixed inset-0" zIndexClass="z-30" />
+          {/* Ambient Falling Cream & Pink Petals */}
+          <FlowerShower
+            palette="cream-pink"
+            count={22}
+            className="fixed inset-0"
+            zIndexClass="z-30"
+          />
 
-          <HeroSection />
+          <HeroSection animateEntrance={heroAnimate} />
           <ScratchDateCard />
           <CoupleSection />
           <MuhurthamSection />
@@ -63,6 +73,14 @@ export default function App() {
 
           <MusicPlayer autoPlay={playMusic} />
         </motion.main>
+      )}
+
+      {/* Initial Launch Envelope Screen (UBG + BBG) */}
+      {showLanding && (
+        <LandingPortal
+          onStartOpen={handleStartOpen}
+          onCompleteOpen={handleCompleteOpen}
+        />
       )}
     </div>
   );

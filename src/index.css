@@ -98,6 +98,11 @@
       transparent 8deg 20deg
     );
   }
+
+  .paint-order-stroke {
+    paint-order: stroke fill markers;
+    -webkit-paint-order: stroke fill markers;
+  }
 }
 
 @keyframes foilShimmer {

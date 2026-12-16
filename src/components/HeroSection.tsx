@@ -1,221 +1,307 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ChevronDown, Heart, Sparkles } from 'lucide-react';
-import { COUPLE_DATA } from '../data/weddingData';
-import { Tilt3DCard } from './Tilt3DCard';
-import { BrassLamp, HangingGarlands, WeddingRingsGlow } from './FestiveDecor';
-import bananaTreeLeftSvg from '../../assets/banana_tree_left.svg';
-import bananaTreeRightSvg from '../../assets/banana_tree.svg';
+import thoranamImg from '../../assets/Thoranam.png';
+import hangingFlowersImg from '../../assets/Hanging_flowers.png';
+import bananaLeavesImg from '../../assets/Banana leaves.png';
+import coupleSketchImg from '../../assets/Couple Sketch.png';
 
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
+interface HeroSectionProps {
+  animateEntrance?: boolean;
 }
 
-const getTimeRemaining = (targetISO: string): TimeLeft => {
-  const diff = Math.max(0, new Date(targetISO).getTime() - Date.now());
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / (1000 * 60)) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  };
+const BouncyLetters: React.FC<{
+  text: string;
+  baseDelay: number;
+  stepDelay?: number;
+  className?: string;
+  active: boolean;
+}> = ({ text, baseDelay, stepDelay = 0.055, className = '', active }) => {
+  return (
+    <span className={`inline-flex flex-wrap justify-center ${className}`}>
+      {Array.from(text).map((char, idx) => (
+        <motion.span
+          key={`${text}-${idx}`}
+          initial={{ opacity: 0, y: 26, scale: 0.35, rotate: -12 }}
+          animate={
+            active
+              ? { opacity: 1, y: 0, scale: 1, rotate: 0 }
+              : { opacity: 0, y: 26, scale: 0.35, rotate: -12 }
+          }
+          transition={{
+            type: 'spring',
+            stiffness: 420,
+            damping: 13,
+            mass: 0.8,
+            delay: baseDelay + idx * stepDelay,
+          }}
+          className="inline-block"
+        >
+          {char === ' ' ? '\u00A0' : char}
+        </motion.span>
+      ))}
+    </span>
+  );
 };
 
-export const HeroSection: React.FC = () => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  animateEntrance = true,
+}) => {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() =>
-    getTimeRemaining(COUPLE_DATA.muhurthamISO)
-  );
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setTimeLeft(getTimeRemaining(COUPLE_DATA.muhurthamISO));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
 
-  // 3D Scroll Parallax Layers
-  const leavesY = useTransform(scrollYProgress, [0, 1], [0, 110]);
-  const raysScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 75]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
-  const contentRotateX = useTransform(scrollYProgress, [0, 1], [0, 10]);
-
-  const scrollToScratch = () => {
-    const el = document.getElementById('scratch-date');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const countdownUnits = [
-    { label: 'Days', value: timeLeft.days },
-    { label: 'Hours', value: timeLeft.hours },
-    { label: 'Mins', value: timeLeft.minutes },
-    { label: 'Secs', value: timeLeft.seconds },
-  ];
+  // Subtle parallax depth on scroll after entrance
+  const coupleParallaxY = useTransform(scrollYProgress, [0, 1], [0, 50]);
+  const textParallaxY = useTransform(scrollYProgress, [0, 1], [0, 75]);
+  const leavesParallaxY = useTransform(scrollYProgress, [0, 1], [0, 30]);
 
   return (
     <section
       ref={sectionRef}
-      style={{ perspective: 1200 }}
-      className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-4 py-20 sm:py-24 select-none bg-[linear-gradient(165deg,#0C9DB0_0%,#2EB872_48%,#7ED957_100%)]"
+      style={{
+        background:
+          'radial-gradient(circle at 50% 35%, #FBDD33 0%, #F1CC17 26%, #4E8120 62%, #466D13 100%)',
+      }}
+      className="relative min-h-[100dvh] w-full flex justify-center overflow-hidden select-none"
     >
-      {/* Sunburst Light Rays */}
+      {/* 1. Background Gradient Bloom Reveal */}
       <motion.div
-        style={{ scale: raysScale }}
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-32 sunburst-rays opacity-55"
+        initial={{ opacity: 0, scale: 1.08 }}
+        animate={
+          animateEntrance
+            ? { opacity: 1, scale: 1 }
+            : { opacity: 0, scale: 1.08 }
+        }
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+        style={{
+          background:
+            'radial-gradient(circle at 50% 35%, #FBDD33 0%, #F1CC17 26%, #4E8120 62%, #466D13 100%)',
+        }}
+        className="absolute inset-0 z-0 pointer-events-none"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(255,248,184,0.45)_0%,transparent_62%)]"
-      />
 
-      {/* Hanging Marigold & Jasmine Garlands */}
-      <HangingGarlands />
-
-      {/* Parallax Flanking Banana Leaves */}
-      <motion.div
-        style={{ y: leavesY }}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-between items-end z-10 overflow-hidden"
-      >
-        <img
-          src={bananaTreeLeftSvg}
-          alt=""
-          className="-ml-16 sm:-ml-10 h-[36vh] sm:h-[46vh] max-h-[420px] w-auto object-contain opacity-85 drop-shadow-2xl"
-        />
-        <img
-          src={bananaTreeRightSvg}
-          alt=""
-          className="-mr-16 sm:-mr-10 h-[36vh] sm:h-[46vh] max-h-[420px] w-auto object-contain opacity-85 drop-shadow-2xl"
-        />
-      </motion.div>
-
-      {/* Bottom Corner Glowing Brass Lamps */}
-      <div className="pointer-events-none hidden sm:block absolute bottom-3 left-10 z-20 scale-90">
-        <BrassLamp />
-      </div>
-      <div className="pointer-events-none hidden sm:block absolute bottom-3 right-10 z-20 scale-90">
-        <BrassLamp />
-      </div>
-
-      {/* Main Content */}
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity, rotateX: contentRotateX }}
-        className="relative z-20 w-full max-w-3xl mx-auto flex flex-col items-center text-center"
-      >
+      {/* Centered Portrait Composition Stage (Full-bleed on Mobile, Crisp Framed Proportions on Desktop) */}
+      <div className="relative z-10 w-full max-w-[460px] min-h-[100dvh] flex flex-col items-center justify-between overflow-hidden">
+        {/* 2. Top Thoranam (Appears after background) */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/45 text-white font-display text-[10px] sm:text-xs tracking-[0.26em] uppercase shadow-md mb-5"
+          initial={{ y: '-110%', opacity: 0 }}
+          animate={
+            animateEntrance
+              ? { y: 0, opacity: 1 }
+              : { y: '-110%', opacity: 0 }
+          }
+          transition={{
+            duration: 0.65,
+            delay: 0.5,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="relative z-30 w-full pointer-events-none"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#FFE57F]" />
-          With Divine Blessings • A Celebration of Togetherness
+          <img
+            src={thoranamImg}
+            alt="Festive Mango Leaf Thoranam"
+            className="block w-full h-auto drop-shadow-[0_10px_18px_rgba(20,40,6,0.35)]"
+          />
         </motion.div>
 
-        {/* Glowing Rings Prop from Video */}
+        {/* 3. Hanging Flowers (Held-and-Released Elastic Bounce + Pendulum Settle) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.7 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.15, type: 'spring' }}
-          className="mb-2"
+          initial={{ y: -28, scaleY: 0.45, rotate: 11, opacity: 0 }}
+          animate={
+            animateEntrance
+              ? {
+                  y: [-28, 10, -4, 3, 0],
+                  scaleY: [0.45, 1.14, 0.92, 1.04, 0.99, 1],
+                  rotate: [11, -7.5, 4.5, -2.2, 0.9, 0],
+                  opacity: 1,
+                }
+              : { y: -28, scaleY: 0.45, rotate: 11, opacity: 0 }
+          }
+          transition={{
+            y: { duration: 1.15, delay: 1.0, ease: [0.22, 1, 0.36, 1] },
+            scaleY: { duration: 1.2, delay: 1.0, ease: 'easeInOut' },
+            rotate: { duration: 1.45, delay: 1.0, ease: 'easeInOut' },
+            opacity: { duration: 0.2, delay: 1.0 },
+          }}
+          style={{ transformOrigin: 'top center' }}
+          className="pointer-events-none absolute top-[14px] sm:top-[18px] left-[2.5%] z-20 w-[7.5%] max-w-[36px]"
         >
-          <WeddingRingsGlow />
+          <motion.img
+            src={hangingFlowersImg}
+            alt=""
+            animate={animateEntrance ? { rotate: [-1.4, 1.4, -1.4] } : undefined}
+            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 2.5 }}
+            style={{ transformOrigin: 'top center' }}
+            className="w-full h-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.28)]"
+          />
         </motion.div>
 
-        {/* Joyful 3D Couple Names */}
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.92 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-1"
+          initial={{ y: -28, scaleY: 0.45, rotate: -11, opacity: 0 }}
+          animate={
+            animateEntrance
+              ? {
+                  y: [-28, 10, -4, 3, 0],
+                  scaleY: [0.45, 1.14, 0.92, 1.04, 0.99, 1],
+                  rotate: [-11, 7.5, -4.5, 2.2, -0.9, 0],
+                  opacity: 1,
+                }
+              : { y: -28, scaleY: 0.45, rotate: -11, opacity: 0 }
+          }
+          transition={{
+            y: { duration: 1.15, delay: 1.0, ease: [0.22, 1, 0.36, 1] },
+            scaleY: { duration: 1.2, delay: 1.0, ease: 'easeInOut' },
+            rotate: { duration: 1.45, delay: 1.0, ease: 'easeInOut' },
+            opacity: { duration: 0.2, delay: 1.0 },
+          }}
+          style={{ transformOrigin: 'top center' }}
+          className="pointer-events-none absolute top-[14px] sm:top-[18px] right-[2.5%] z-20 w-[7.5%] max-w-[36px]"
         >
-          <p className="font-display text-xs sm:text-sm tracking-[0.28em] uppercase text-[#FFF8DC] font-semibold drop-shadow">
-            {COUPLE_DATA.familyName} Invites You To
-          </p>
-          <h1 className="font-pop text-5xl sm:text-7xl md:text-8xl font-bold text-3d-teal leading-tight">
-            Lakshmi
+          <motion.img
+            src={hangingFlowersImg}
+            alt=""
+            animate={animateEntrance ? { rotate: [1.4, -1.4, 1.4] } : undefined}
+            transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut', delay: 2.6 }}
+            style={{ transformOrigin: 'top center' }}
+            className="w-full h-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.28)]"
+          />
+        </motion.div>
+
+        {/* 4. Side Banana Leaves (Both sides slide in smoothly together with gentle bounce) */}
+        <motion.div
+          style={{ y: leavesParallaxY }}
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center"
+        >
+          <motion.img
+            src={bananaLeavesImg}
+            alt=""
+            initial={{ x: '-90%', opacity: 0, scale: 0.92 }}
+            animate={
+              animateEntrance
+                ? { x: '0%', opacity: 1, scale: 1 }
+                : { x: '-90%', opacity: 0, scale: 0.92 }
+            }
+            transition={{
+              type: 'spring',
+              stiffness: 135,
+              damping: 14,
+              mass: 0.95,
+              delay: 1.5,
+            }}
+            className="h-[88dvh] max-h-[780px] w-auto object-contain object-left drop-shadow-[8px_0_16px_rgba(14,32,4,0.3)]"
+          />
+        </motion.div>
+
+        <motion.div
+          style={{ y: leavesParallaxY }}
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 flex items-center"
+        >
+          <motion.img
+            src={bananaLeavesImg}
+            alt=""
+            initial={{ x: '90%', opacity: 0, scale: 0.92 }}
+            animate={
+              animateEntrance
+                ? { x: '0%', opacity: 1, scale: 1 }
+                : { x: '90%', opacity: 0, scale: 0.92 }
+            }
+            transition={{
+              type: 'spring',
+              stiffness: 135,
+              damping: 14,
+              mass: 0.95,
+              delay: 1.5,
+            }}
+            className="h-[88dvh] max-h-[780px] w-auto object-contain object-right -scale-x-100 drop-shadow-[8px_0_16px_rgba(14,32,4,0.3)]"
+          />
+        </motion.div>
+
+        {/* 6. Bouncy Letter-by-Letter Couple Names (Positioned in upper sunlit center) */}
+        <motion.div
+          style={{ y: textParallaxY }}
+          className="relative z-20 mt-3 sm:mt-4 px-12 flex flex-col items-center text-center"
+        >
+          <h1 className="font-pop text-[38px] sm:text-[44px] font-bold leading-tight text-[#0D4B12] [text-shadow:-1px_1px_0_#FFFFFF]">
+            <BouncyLetters
+              text="Deepthi"
+              baseDelay={2.65}
+              stepDelay={0.06}
+              active={animateEntrance}
+            />
           </h1>
-          <div className="flex items-center justify-center gap-3 py-1">
-            <span className="h-[2px] w-12 bg-white/60 rounded-full" />
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#E11D48] border-2 border-[#FFE082] shadow-lg">
-              <Heart className="w-5 h-5 text-white fill-current" />
-            </span>
-            <span className="h-[2px] w-12 bg-white/60 rounded-full" />
+
+          <div className="font-pop text-[20px] sm:text-[23px] font-bold text-[#0D4B12] tracking-wide my-0.5 [text-shadow:-1px_1px_0_#FFFFFF]">
+            <BouncyLetters
+              text="Weds"
+              baseDelay={3.05}
+              stepDelay={0.06}
+              active={animateEntrance}
+            />
           </div>
-          <h1 className="font-pop text-5xl sm:text-7xl md:text-8xl font-bold text-3d-teal leading-tight">
-            Yaswanth
-          </h1>
+
+          <h2 className="font-pop text-[36px] sm:text-[42px] font-bold leading-tight text-[#0D4B12] [text-shadow:-1px_1px_0_#FFFFFF]">
+            <BouncyLetters
+              text="Kishore"
+              baseDelay={3.3}
+              stepDelay={0.055}
+              active={animateEntrance}
+            />
+          </h2>
         </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.45 }}
-          className="mt-4 font-serif italic text-xl sm:text-2xl text-[#FFFDF2] max-w-lg drop-shadow"
-        >
-          “A Celebration of Togetherness — join us in Kakinada as two hearts unite in love, laughter, and tradition.”
-        </motion.p>
-
-        {/* 3D Frosted Countdown Card */}
+        {/* 5. Couple Sketch Image (3D Camera Angle Sweep-In) */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.6 }}
-          className="mt-8 w-full max-w-md group"
+          style={{ y: coupleParallaxY, perspective: 1200 }}
+          className="relative z-20 w-full flex flex-col items-center justify-end mt-auto pb-3 sm:pb-4 px-6"
         >
-          <Tilt3DCard maxTilt={8}>
-            <div className="festive-glass rounded-3xl p-5 sm:p-6">
-              <div className="text-[11px] font-display tracking-[0.26em] uppercase text-[#FFF3B8] font-semibold mb-3">
-                Countdown to the Big Day • Kakinada
-              </div>
-              <div className="grid grid-cols-4 gap-2 sm:gap-3">
-                {countdownUnits.map((unit) => (
-                  <div
-                    key={unit.label}
-                    className="rounded-2xl bg-[#04474D]/55 border border-[#FFE082]/40 py-3 px-1 flex flex-col items-center justify-center shadow-inner"
-                  >
-                    <span className="font-pop text-2xl sm:text-3xl font-bold text-[#FFE57F] tabular-nums drop-shadow">
-                      {String(unit.value).padStart(2, '0')}
-                    </span>
-                    <span className="mt-0.5 text-[10px] font-semibold tracking-[0.16em] uppercase text-white/90">
-                      {unit.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Tilt3DCard>
-        </motion.div>
-
-        {/* Scroll CTA to Scratch Card */}
-        <motion.button
-          type="button"
-          onClick={scrollToScratch}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.85 }}
-          className="mt-9 inline-flex flex-col items-center gap-2 text-xs font-pop font-semibold tracking-wider uppercase text-white hover:text-[#FFF3B8] transition-colors cursor-pointer drop-shadow"
-        >
-          <span>Scratch Card Below to Reveal the Date</span>
-          <motion.span
-            animate={{ y: [0, 7, 0] }}
-            transition={{ duration: 1.7, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-9 h-9 rounded-full bg-white/20 border border-white/50 flex items-center justify-center backdrop-blur-sm"
+          <motion.div
+            initial={{
+              opacity: 0,
+              scale: 0.72,
+              rotateX: 28,
+              rotateY: -22,
+              y: 65,
+            }}
+            animate={
+              animateEntrance
+                ? {
+                    opacity: 1,
+                    scale: 1,
+                    rotateX: 0,
+                    rotateY: 0,
+                    y: 0,
+                  }
+                : {
+                    opacity: 0,
+                    scale: 0.72,
+                    rotateX: 28,
+                    rotateY: -22,
+                    y: 65,
+                  }
+            }
+            transition={{
+              duration: 1.0,
+              delay: 1.95,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            style={{
+              transformStyle: 'preserve-3d',
+              transformOrigin: 'bottom center',
+            }}
+            className="w-[90%] max-w-[385px] flex justify-center"
           >
-            <ChevronDown className="w-5 h-5" />
-          </motion.span>
-        </motion.button>
-      </motion.div>
+            <img
+              src={coupleSketchImg}
+              alt="Lakshmi and Yeshwanth Couple Portrait"
+              className="w-full max-h-[60dvh] object-contain drop-shadow-[0_18px_28px_rgba(14,30,4,0.45)]"
+            />
+          </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 };
