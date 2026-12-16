@@ -1,176 +1,82 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { getGraphemes, getWordGraphemes } from '../utils/graphemes';
+import { ArrowUp, Heart, Sparkles } from 'lucide-react';
+import { COUPLE_DATA } from '../data/weddingData';
+import { BrassLamp, HangingGarlands, SacredKalash } from './FestiveDecor';
 
 export const FooterSection: React.FC = () => {
-  const headerTitle = getGraphemes('మీ ఆగమనాభిలాషులు');
-  const name1Words = getWordGraphemes('శ్రీ గ్రంధి శ్రీనివాస్');
-  const name2Words = getWordGraphemes('శ్రీమతి పద్మ సుధారాణి');
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-between items-center overflow-hidden bg-[#E9E5E1] select-none snap-start snap-always">
-      {/* 1. Background Image (bg_1.svg) */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <img
-          src="/assets/bg_1.svg"
-          alt="Background Texture"
-          className="w-full h-full object-cover object-center"
-        />
+    <footer className="relative py-24 sm:py-32 px-4 sm:px-6 overflow-hidden text-white text-center bg-[linear-gradient(165deg,#FF9100_0%,#FF5900_55%,#C92A00_100%)]">
+      {/* Sunburst Rays */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-40 sunburst-rays opacity-50"
+      />
+      <HangingGarlands />
+
+      {/* Bottom Corner Kalash & Brass Deepam from Finale of Inspiration Video */}
+      <div className="pointer-events-none hidden sm:block absolute bottom-4 left-10 z-10 scale-105">
+        <SacredKalash />
+      </div>
+      <div className="pointer-events-none hidden sm:block absolute bottom-4 right-10 z-10 scale-95">
+        <BrassLamp />
       </div>
 
-      {/* 2. Top Thoranam (thoranam_2.svg) */}
       <motion.div
-        initial={{ opacity: 0, y: -40 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.01 }}
-        transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-        className="sticky top-0 inset-x-0 z-30 w-full flex justify-center pointer-events-none"
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.8 }}
+        className="relative z-20 max-w-2xl mx-auto flex flex-col items-center"
       >
-        <img
-          src="/assets/thoranam_2.svg"
-          alt="Thoranam Decoration"
-          className="w-full max-w-5xl h-auto object-contain"
-        />
-      </motion.div>
+        <span className="font-display text-xs sm:text-sm tracking-[0.28em] uppercase text-[#FFF8DC] font-semibold">
+          Lakshmi &amp; Yaswanth
+        </span>
 
-      {/* Center Content Wrapper */}
-      <div className="relative z-20 my-auto flex flex-col items-center justify-center w-full max-w-lg px-4 pt-12 pb-24 sm:pt-16 sm:pb-28 text-center">
-        {/* Lord Ganesh Icon Accent */}
-        <motion.div
-          initial={{ scale: 0.6, opacity: 0 }}
-          whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
-          className="mb-3 sm:mb-4 flex justify-center"
-        >
-          <img
-            src="/assets/lord_ganesh.svg"
-            alt="Lord Ganesh"
-            className="w-14 h-14 sm:w-20 sm:h-20 object-contain drop-shadow-md"
-          />
-        </motion.div>
-
-        {/* Title: మీ ఆగమనాభిలాషులు */}
-        <h2 className="font-dhurjati text-3xl sm:text-5xl md:text-6xl text-[#006B55] font-bold leading-tight tracking-wider flex justify-center flex-wrap mb-4 sm:mb-6 text-center paint-order-stroke [-webkit-text-stroke:2.5px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-          {headerTitle.map((char, index) => (
-            <motion.span
-              key={`f-ht-${index}`}
-              initial={{ opacity: 0, y: 15, scale: 0.8, filter: 'blur(6px)' }}
-              whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.45,
-                delay: 0.4 + index * 0.08,
-                ease: 'easeOut',
-              }}
-              className="inline-block"
-            >
-              {char === ' ' ? '\u00A0' : char}
-            </motion.span>
-          ))}
+        {/* Sweeping Save the Date Finale Script */}
+        <h2 className="mt-2 font-script text-6xl sm:text-7xl md:text-8xl text-white drop-shadow-[0_6px_18px_rgba(102,24,0,0.45)] leading-none">
+          Save the Date
         </h2>
 
-        {/* Host Names */}
-        <div className="flex flex-col items-center justify-center space-y-1 sm:space-y-2 mb-4">
-          {/* Name 1: శ్రీ గ్రంధి శ్రీనివాస్ */}
-          <h3 className="font-ramabhadra text-2xl sm:text-4xl md:text-5xl text-[#AC1619] font-normal leading-tight tracking-wide flex justify-center flex-wrap gap-x-[0.25em] paint-order-stroke [-webkit-text-stroke:3px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-            {name1Words.map((word, wIdx) => (
-              <span key={`f-n1-w-${wIdx}`} className="inline-flex whitespace-nowrap">
-                {word.chars.map(({ char, index }) => (
-                  <motion.span
-                    key={`f-n1-${index}`}
-                    initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
-                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 1.0 + index * 0.05,
-                      ease: 'easeOut',
-                    }}
-                    className="inline-block"
-                  >
-                    {char}
-                  </motion.span>
-                ))}
-              </span>
-            ))}
-          </h3>
+        <p className="mt-2 font-pop text-2xl sm:text-3xl font-bold text-[#FFF5B8] tracking-wide drop-shadow">
+          December 23 – 24, 2026 • Kakinada
+        </p>
 
-          {/* Name 2: శ్రీమతి పద్మ సుధారాణి */}
-          <h3 className="font-ramabhadra text-2xl sm:text-4xl md:text-5xl text-[#AC1619] font-normal leading-tight tracking-wide flex justify-center flex-wrap gap-x-[0.25em] paint-order-stroke [-webkit-text-stroke:3px_#ffffff] drop-shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
-            {name2Words.map((word, wIdx) => (
-              <span key={`f-n2-w-${wIdx}`} className="inline-flex whitespace-nowrap">
-                {word.chars.map(({ char, index }) => (
-                  <motion.span
-                    key={`f-n2-${index}`}
-                    initial={{ opacity: 0, y: 15, filter: 'blur(4px)' }}
-                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 1.5 + index * 0.06,
-                      ease: 'easeOut',
-                    }}
-                    className="inline-block"
-                  >
-                    {char}
-                  </motion.span>
-                ))}
-              </span>
-            ))}
+        <div className="mt-8 rounded-3xl festive-glass p-6 sm:p-8 max-w-xl w-full space-y-3 text-center">
+          <div className="text-[11px] font-display tracking-[0.24em] uppercase text-[#FFF5B8]">
+            Cordially Invited By
+          </div>
+          <h3 className="font-pop text-2xl sm:text-3xl font-bold text-white">
+            {COUPLE_DATA.blessings.hosts}
           </h3>
+          <p className="text-xs sm:text-sm text-[#FFF8E6] leading-relaxed">
+            {COUPLE_DATA.blessings.elders}
+          </p>
+          <div className="pt-3 border-t border-white/25">
+            <p className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-[#FFF3B8]">
+              <Sparkles className="w-4 h-4 shrink-0" />
+              {COUPLE_DATA.blessings.note}
+            </p>
+          </div>
         </div>
 
-        {/* Latha Border Accent */}
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          whileInView={{ scaleX: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.8, delay: 1.8, ease: [0.25, 1, 0.5, 1] }}
-          style={{ transformOrigin: 'center' }}
-          className="my-3 sm:my-5 flex justify-center w-full max-w-[200px] sm:max-w-[260px]"
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className="mt-9 inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-[#B42F00] font-pop text-xs font-bold tracking-wider uppercase shadow-xl hover:bg-[#FFF8DC] transition-colors cursor-pointer"
         >
-          <img
-            src="/assets/latha_border_1.svg"
-            alt="Decorative Border"
-            className="w-full h-auto object-contain"
-          />
-        </motion.div>
+          <ArrowUp className="w-4 h-4" />
+          Back to Top
+        </button>
 
-        {/* Bottom Note (Blessings & Well Wishers) in Small Letters */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 2.1, ease: 'easeOut' }}
-          className="mt-2 sm:mt-4 px-4 py-3 sm:py-3.5 rounded-2xl bg-white/45 backdrop-blur-sm border border-[#D4AF37]/40 shadow-sm max-w-lg mx-auto space-y-1.5"
-        >
-          <p className="font-noto-telugu text-xs sm:text-sm text-[#006B55] font-semibold leading-relaxed tracking-normal text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
-            శ్రీ గ్రంధి వెంకట నాగేశ్వరరావు & కీ॥శే॥ శ్రీమతి లక్ష్మి సరోజిని గార్ల ఆశీస్సులతో
-          </p>
-          <p className="font-noto-telugu text-xs sm:text-sm text-[#006B55] font-semibold leading-relaxed tracking-normal text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
-            బంధుమిత్రుల అభినందనలతో...
-          </p>
-          <p className="font-noto-telugu text-xs sm:text-sm text-[#AC1619] font-bold leading-relaxed tracking-normal text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
-            గమనిక : కానుకలు స్వీకరించబడవు.
-          </p>
-        </motion.div>
-      </div>
-
-      {/* 3. Bottom Decor (bottom_decor_1.svg) */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.01 }}
-        transition={{ duration: 0.9, delay: 0.3, ease: 'easeOut' }}
-        className="absolute bottom-0 inset-x-0 z-10 w-full flex justify-center pointer-events-none"
-      >
-        <img
-          src="/assets/bottom_decor_1.svg"
-          alt="Bottom Decoration"
-          className="w-full h-auto object-contain object-bottom drop-shadow-xl sm:max-w-xl md:max-w-2xl opacity-70"
-        />
+        <p className="mt-8 inline-flex items-center gap-1.5 text-[11px] text-[#FFE8D1] tracking-wider uppercase">
+          Made with <Heart className="w-3.5 h-3.5 text-white fill-current" /> for Lakshmi &amp; Yaswanth
+        </p>
       </motion.div>
-    </section>
+    </footer>
   );
 };

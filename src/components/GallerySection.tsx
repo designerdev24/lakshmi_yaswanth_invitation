@@ -1,87 +1,36 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
-
-interface GalleryImage {
-  id: string;
-  src: string;
-  alt: string;
-  className: string;
-}
-
-const GALLERY_IMAGES: GalleryImage[] = [
-  {
-    id: '1',
-    src: '/assets/gallery_images/NDS08994.JPG%201.webp',
-    alt: 'వివాహ వేడుక చిత్రం 1',
-    className: 'col-span-12 h-[220px] sm:h-[240px]',
-  },
-  {
-    id: '2',
-    src: '/assets/gallery_images/NDS08767.JPG%201.webp',
-    alt: 'వివాహ వేడుక చిత్రం 2',
-    className: 'col-span-6 h-[270px] sm:h-[290px]',
-  },
-  {
-    id: '3',
-    src: '/assets/gallery_images/NDS08773.JPG%201.webp',
-    alt: 'వివాహ వేడుక చిత్రం 3',
-    className: 'col-span-6 h-[270px] sm:h-[290px]',
-  },
-  {
-    id: '4',
-    src: '/assets/gallery_images/NDS09140.JPG%201.webp',
-    alt: 'వివాహ వేడుక చిత్రం 4',
-    className: 'col-span-12 h-[240px] sm:h-[260px]',
-  },
-  {
-    id: '5',
-    src: '/assets/gallery_images/NDS08996.JPG%201.webp',
-    alt: 'వివాహ వేడుక చిత్రం 5',
-    className: 'col-span-6 h-[270px] sm:h-[290px]',
-  },
-  {
-    id: '6',
-    src: '/assets/gallery_images/NDS09091.JPG%201.webp',
-    alt: 'వివాహ వేడుక చిత్రం 6',
-    className: 'col-span-6 h-[270px] sm:h-[290px]',
-  },
-  {
-    id: '7',
-    src: '/assets/gallery_images/NDS09255.JPG%201.webp',
-    alt: 'వివాహ వేడుక చిత్రం 7',
-    className: 'col-span-12 h-[240px] sm:h-[260px]',
-  },
-  {
-    id: '8',
-    src: '/assets/gallery_images/NDS09558.JPG%201.webp',
-    alt: 'వివాహ వేడుక చిత్రం 8',
-    className: 'col-span-6 h-[250px] sm:h-[270px]',
-  },
-  {
-    id: '9',
-    src: '/assets/gallery_images/NDS09567.JPG%201.webp',
-    alt: 'వివాహ వేడుక చిత్రం 9',
-    className: 'col-span-6 h-[250px] sm:h-[270px]',
-  },
-];
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
+import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
+import { GALLERY_PHOTOS } from '../data/weddingData';
+import { OrnamentDivider } from './OrnamentDivider';
+import { HangingGarlands } from './FestiveDecor';
 
 export const GallerySection: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: gridRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const col1Y = useTransform(scrollYProgress, [0, 1], [35, -35]);
+  const col2Y = useTransform(scrollYProgress, [0, 1], [-22, 24]);
+  const col3Y = useTransform(scrollYProgress, [0, 1], [42, -24]);
 
   const handleNext = useCallback(() => {
-    if (selectedIndex !== null) {
-      setSelectedIndex((prev) => (prev !== null ? (prev + 1) % GALLERY_IMAGES.length : 0));
-    }
-  }, [selectedIndex]);
+    setSelectedIndex((prev) =>
+      prev !== null ? (prev + 1) % GALLERY_PHOTOS.length : 0
+    );
+  }, []);
 
   const handlePrev = useCallback(() => {
-    if (selectedIndex !== null) {
-      setSelectedIndex((prev) =>
-        prev !== null ? (prev - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length : 0
-      );
-    }
-  }, [selectedIndex]);
+    setSelectedIndex((prev) =>
+      prev !== null
+        ? (prev - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length
+        : 0
+    );
+  }, []);
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -98,116 +47,168 @@ export const GallerySection: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleKeyDown]);
 
-  return (
-    <section className="relative min-h-screen w-full bg-[#E9E5E1] select-none snap-start snap-always overflow-x-hidden py-12 sm:py-16 px-4 sm:px-8 flex flex-col items-center justify-between">
-      {/* 1. Background Image (bg_1.svg) */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <img
-          src="/assets/bg_1.svg"
-          alt="Background Texture"
-          className="w-full h-full object-cover object-center opacity-90"
-        />
-      </div>
+  const colA = GALLERY_PHOTOS.filter((_, i) => i % 3 === 0);
+  const colB = GALLERY_PHOTOS.filter((_, i) => i % 3 === 1);
+  const colC = GALLERY_PHOTOS.filter((_, i) => i % 3 === 2);
 
-      {/* Main Content */}
-      <div className="relative z-20 w-full max-w-5xl mx-auto flex flex-col items-center my-auto">
-        {/* Bento Grid */}
-        <div className="grid grid-cols-12 gap-3 sm:gap-5 w-full">
-          {GALLERY_IMAGES.map((img, idx) => (
+  const renderColumn = (items: typeof GALLERY_PHOTOS, yTransform: any) => (
+    <motion.div style={{ y: yTransform }} className="space-y-5">
+      {items.map((photo) => {
+        const realIdx = GALLERY_PHOTOS.findIndex((p) => p.id === photo.id);
+        return (
+          <motion.div
+            key={photo.id}
+            initial={{ opacity: 0, y: 28, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            onClick={() => setSelectedIndex(realIdx)}
+            className="group relative rounded-3xl overflow-hidden border-2 border-[#FFE082]/50 shadow-[0_22px_50px_rgba(0,0,0,0.35)] bg-[#043C44] cursor-pointer"
+          >
+            <div className="aspect-[4/5] w-full overflow-hidden">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
+              />
+            </div>
+
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-5">
+              <div className="self-end w-10 h-10 rounded-full bg-white/25 backdrop-blur-md border border-white/45 flex items-center justify-center text-white">
+                <ZoomIn className="w-4 h-4" />
+              </div>
+              <div className="text-left">
+                <span className="font-script text-2xl text-[#FFE082] block">
+                  {photo.caption}
+                </span>
+              </div>
+            </div>
+          </motion.div>
+        );
+      })}
+    </motion.div>
+  );
+
+  return (
+    <section className="relative py-24 sm:py-32 px-4 sm:px-8 overflow-hidden bg-[linear-gradient(175deg,#07808E_0%,#055662_55%,#033841_100%)] text-white">
+      <HangingGarlands />
+
+      <div className="relative z-20 max-w-5xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7 }}
+          className="text-center max-w-2xl mx-auto mb-14 sm:mb-18"
+        >
+          <span className="font-display text-[11px] tracking-[0.32em] uppercase text-[#FFE082]">
+            Captured Forever
+          </span>
+          <h2 className="mt-2 font-pop text-4xl sm:text-5xl md:text-6xl font-bold text-3d-teal">
+            Our Cherished Moments
+          </h2>
+          <OrnamentDivider className="mt-5" />
+        </motion.div>
+
+        <div
+          ref={gridRef}
+          className="hidden md:grid md:grid-cols-3 gap-6 items-start py-6"
+        >
+          {renderColumn(colA, col1Y)}
+          {renderColumn(colB, col2Y)}
+          {renderColumn(colC, col3Y)}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:hidden">
+          {GALLERY_PHOTOS.map((photo, idx) => (
             <motion.div
-              key={img.id}
-              initial={{ opacity: 0, y: 30 }}
+              key={photo.id}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.5, delay: idx * 0.08, ease: 'easeOut' }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.5, delay: (idx % 2) * 0.08 }}
               onClick={() => setSelectedIndex(idx)}
-              className={`relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-white shadow-lg group cursor-pointer bg-stone-200/50 transition-all duration-300 hover:shadow-2xl hover:border-[#006B55]/40 hover:-translate-y-1 ${img.className}`}
+              className={`group relative rounded-2xl overflow-hidden border-2 border-[#FFE082]/45 shadow-xl bg-[#043C44] cursor-pointer ${
+                idx % 3 === 0 ? 'col-span-2 aspect-[16/10]' : 'col-span-1 aspect-[4/5]'
+              }`}
             >
               <img
-                src={img.src}
-                alt={img.alt}
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                src={photo.src}
+                alt={photo.alt}
                 loading="lazy"
+                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
-
-              {/* Hover Dark Overlay & Zoom Icon */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <div className="w-11 h-11 rounded-full bg-white/25 backdrop-blur-md border border-white/40 flex items-center justify-center text-white shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                  <ZoomIn size={22} />
-                </div>
-              </div>
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* Lightbox Modal */}
       <AnimatePresence>
         {selectedIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 select-none"
             onClick={() => setSelectedIndex(null)}
+            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 select-none"
           >
-            {/* Close Button */}
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 setSelectedIndex(null);
               }}
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-50 p-2.5 rounded-full bg-white/15 text-white hover:bg-white/30 border border-white/20 transition-colors backdrop-blur-sm focus:outline-none"
-              aria-label="Close Lightbox"
+              aria-label="Close photo lightbox"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-50 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer"
             >
-              <X size={24} />
+              <X className="w-5 h-5" />
             </button>
 
-            {/* Navigation Previous */}
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 handlePrev();
               }}
-              className="absolute left-3 sm:left-6 z-50 p-2.5 sm:p-3 rounded-full bg-white/15 text-white hover:bg-white/30 border border-white/20 transition-colors backdrop-blur-sm focus:outline-none"
-              aria-label="Previous Image"
+              aria-label="Previous photo"
+              className="absolute left-3 sm:left-6 z-50 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer"
             >
-              <ChevronLeft size={28} />
+              <ChevronLeft className="w-6 h-6" />
             </button>
 
-            {/* Main Lightbox Image */}
             <div
-              className="relative max-w-4xl max-h-[85vh] w-full flex flex-col items-center justify-center"
               onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl max-h-[85vh] w-full flex flex-col items-center justify-center"
             >
               <motion.img
                 key={selectedIndex}
-                initial={{ scale: 0.9, opacity: 0 }}
+                initial={{ scale: 0.92, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.9, opacity: 0 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
-                src={GALLERY_IMAGES[selectedIndex].src}
-                alt={GALLERY_IMAGES[selectedIndex].alt}
-                className="max-w-full max-h-[80vh] object-contain rounded-2xl border-2 border-white/80 shadow-2xl"
+                exit={{ scale: 0.92, opacity: 0 }}
+                transition={{ duration: 0.28 }}
+                src={GALLERY_PHOTOS[selectedIndex].src}
+                alt={GALLERY_PHOTOS[selectedIndex].alt}
+                className="max-w-full max-h-[75vh] object-contain rounded-2xl border-2 border-[#FFE082]/60 shadow-2xl"
               />
-
-              {/* Counter Indicator */}
-              <div className="mt-4 px-4 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-noto-telugu font-semibold">
-                {selectedIndex + 1} / {GALLERY_IMAGES.length}
-              </div>
+              <p className="mt-4 font-script text-3xl text-[#FFE082]">
+                {GALLERY_PHOTOS[selectedIndex].caption}
+              </p>
+              <span className="mt-1 text-xs font-display tracking-[0.24em] text-[#D7ECEF]">
+                {selectedIndex + 1} / {GALLERY_PHOTOS.length}
+              </span>
             </div>
 
-            {/* Navigation Next */}
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 handleNext();
               }}
-              className="absolute right-3 sm:right-6 z-50 p-2.5 sm:p-3 rounded-full bg-white/15 text-white hover:bg-white/30 border border-white/20 transition-colors backdrop-blur-sm focus:outline-none"
-              aria-label="Next Image"
+              aria-label="Next photo"
+              className="absolute right-3 sm:right-6 z-50 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer"
             >
-              <ChevronRight size={28} />
+              <ChevronRight className="w-6 h-6" />
             </button>
           </motion.div>
         )}

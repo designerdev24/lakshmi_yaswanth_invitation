@@ -9,8 +9,8 @@ interface MusicPlayerProps {
 
 export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlay = true }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [hasInteracted, setHasInteracted] = useState<boolean>(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   useEffect(() => {
     audioRef.current = new Audio(audioFile);
@@ -27,16 +27,15 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlay = true }) => 
 
   useEffect(() => {
     if (autoPlay && audioRef.current && !hasInteracted) {
-      const playAudio = async () => {
-        try {
-          await audioRef.current?.play();
+      audioRef.current
+        .play()
+        .then(() => {
           setIsPlaying(true);
           setHasInteracted(true);
-        } catch (error) {
-          console.log("Autoplay was blocked by browser:", error);
-        }
-      };
-      playAudio();
+        })
+        .catch(() => {
+          // Browser blocked autoplay until explicit click
+        });
     }
   }, [autoPlay, hasInteracted]);
 
@@ -54,47 +53,72 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlay = true }) => 
           setIsPlaying(true);
           setHasInteracted(true);
         })
-        .catch((err) => {
-          console.error("Audio playback failed: ", err);
-        });
+        .catch(() => {});
     }
   };
 
   return (
-    <div className="fixed bottom-6 right-6 md:right-[calc(50vw-215px+24px)] z-50 select-none">
+    <div className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 select-none">
       <motion.div
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.2 }}
-        className="relative p-1.5 rounded-full bg-white/40 backdrop-blur-xl border border-white/60 shadow-[0_8px_32px_rgba(61,43,31,0.18)] hover:shadow-[0_12px_36px_rgba(212,175,55,0.35)] transition-all duration-300 group"
+        transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.3 }}
+        className="relative flex items-center gap-2.5 p-1.5 pr-3 rounded-full bg-[#062E2A]/85 backdrop-blur-xl border border-[#FFE082]/60 shadow-[0_14px_40px_rgba(0,0,0,0.45)]"
       >
-        {/* Subtle gold glow aura */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#D4AF37]/25 via-[#DF0038]/15 to-[#009174]/25 blur-md opacity-70 group-hover:opacity-100 transition-opacity pointer-events-none" />
-
-        {/* Circular FAB Button */}
         <motion.button
+          type="button"
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.94 }}
           onClick={togglePlay}
-          aria-label={isPlaying ? "Pause music" : "Play music"}
-          className="relative w-12 h-12 rounded-full bg-gradient-to-br from-[#D4AF37] via-[#E5C358] to-[#B89228] text-[#3D2B1F] flex items-center justify-center cursor-pointer overflow-hidden z-10 border border-white/50 shadow-md active:shadow-inner"
+          aria-label={isPlaying ? 'Pause wedding music' : 'Play wedding music'}
+          className="relative w-11 h-11 rounded-full bg-gradient-to-br from-[#F3D98B] via-[#D4AF37] to-[#9A7221] text-[#1C120B] flex items-center justify-center cursor-pointer overflow-hidden shadow-md"
         >
-          {/* Vinyl spin animation border */}
           <motion.div
             animate={{ rotate: isPlaying ? 360 : 0 }}
             transition={{ duration: 7, repeat: Infinity, ease: 'linear' }}
             className="absolute inset-0 rounded-full border-2 border-dashed border-white/40 pointer-events-none"
           />
-
-          {/* Play/Pause icon */}
-          <div className="relative z-10 text-[#2B1B10] flex items-center justify-center">
+          <span className="relative z-10">
             {isPlaying ? (
-              <Pause className="w-5 h-5 fill-current" />
+              <Pause className="w-4 h-4 fill-current" />
             ) : (
-              <Play className="w-5 h-5 fill-current ml-0.5" />
+              <Play className="w-4 h-4 fill-current ml-0.5" />
             )}
-          </div>
+          </span>
         </motion.button>
+
+        <button
+          type="button"
+          onClick={togglePlay}
+          className="text-left cursor-pointer pr-1"
+        >
+          <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#F3D98B]">
+            {isPlaying ? 'Playing' : 'Music'}
+          </div>
+          <div className="flex items-end gap-0.5 h-3 mt-0.5">
+            {[0, 1, 2, 3].map((bar) => (
+              <motion.span
+                key={bar}
+                animate={
+                  isPlaying
+                    ? { height: ['4px', '12px', '5px', '10px', '4px'] }
+                    : { height: '4px' }
+                }
+                transition={
+                  isPlaying
+                    ? {
+                        duration: 1.1,
+                        repeat: Infinity,
+                        delay: bar * 0.18,
+                        ease: 'easeInOut',
+                      }
+                    : undefined
+                }
+                className="w-1 rounded-full bg-[#D4AF37]"
+              />
+            ))}
+          </div>
+        </button>
       </motion.div>
     </div>
   );

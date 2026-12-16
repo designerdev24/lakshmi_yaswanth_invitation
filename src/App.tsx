@@ -1,57 +1,69 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { Splash } from './components/Splash';
-import { Hero } from './components/Hero';
-import { BrideIntro } from './components/BrideIntro';
-import { GroomIntro } from './components/GroomIntro';
-import { SumuhurthamSection } from './components/SumuhurthamSection';
-import { TimelineSection } from './components/TimelineSection';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { LandingPortal } from './components/LandingPortal';
+import { FlowerShower } from './components/FlowerShower';
+import { HeroSection } from './components/HeroSection';
+import { ScratchDateCard } from './components/ScratchDateCard';
+import { CoupleSection } from './components/CoupleSection';
+import { MuhurthamSection } from './components/MuhurthamSection';
+import { EventsTimelineSection } from './components/EventsTimelineSection';
 import { GallerySection } from './components/GallerySection';
 import { FooterSection } from './components/FooterSection';
 import { MusicPlayer } from './components/MusicPlayer';
 
 export default function App() {
-  const [showSplash, setShowSplash] = useState(true);
+  const [showLanding, setShowLanding] = useState(true);
   const [playMusic, setPlayMusic] = useState(false);
 
-  const handleEnterInvitation = () => {
-    setShowSplash(false);
-    // User click gesture unlocks unmuted browser audio playback 100%
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const handleOpenInvitation = () => {
+    setShowLanding(false);
     setPlayMusic(true);
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#1A1816] flex justify-center items-start overflow-x-hidden">
-      {/* Mobile L Container (Fixed max-width ~430px on desktop screens, full width on mobile devices) */}
-      <main className="w-full max-w-[430px] min-h-screen bg-[#E9E5E1] text-[#3D2B1F] antialiased overflow-x-hidden snap-y snap-mandatory scroll-smooth no-scrollbar relative shadow-[0_0_60px_rgba(0,0,0,0.6)] sm:border-x sm:border-[#D4AF37]/30">
-        {/* 1. Splash Welcome Screen Portal */}
-        <AnimatePresence mode="wait">
-          {showSplash && (
-            <Splash onEnter={handleEnterInvitation} />
-          )}
-        </AnimatePresence>
+    <div className="relative w-full min-h-screen bg-[#0B4F30] text-white overflow-x-hidden">
+      {/* Top Gold Foil Scroll Progress Indicator */}
+      {!showLanding && (
+        <motion.div
+          style={{ scaleX, transformOrigin: '0%' }}
+          className="fixed top-0 inset-x-0 h-[3px] z-50 bg-gradient-to-r from-[#FFF5B8] via-[#FFD15C] to-[#FF8800]"
+        />
+      )}
 
-        {/* Main Wedding Invitation Sections */}
-        {!showSplash && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="w-full flex flex-col"
-          >
-            <Hero />
-            <BrideIntro />
-            <GroomIntro />
-            <SumuhurthamSection />
-            <TimelineSection />
-            <GallerySection />
-            <FooterSection />
-            <MusicPlayer autoPlay={playMusic} />
-          </motion.div>
-        )}
-      </main>
+      {/* Interactive 3D Banana-Leaf & Garland Landing Gate */}
+      <AnimatePresence mode="wait">
+        {showLanding && <LandingPortal onOpen={handleOpenInvitation} />}
+      </AnimatePresence>
+
+      {/* Main Festive English Wedding Invitation */}
+      {!showLanding && (
+        <motion.main
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="relative w-full"
+        >
+          {/* Ambient Falling Rose, Gold, Marigold & Jasmine Petals */}
+          <FlowerShower count={24} className="fixed inset-0" zIndexClass="z-30" />
+
+          <HeroSection />
+          <ScratchDateCard />
+          <CoupleSection />
+          <MuhurthamSection />
+          <EventsTimelineSection />
+          <GallerySection />
+          <FooterSection />
+
+          <MusicPlayer autoPlay={playMusic} />
+        </motion.main>
+      )}
     </div>
   );
 }
-
-
