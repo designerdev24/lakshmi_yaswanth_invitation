@@ -3,7 +3,8 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { GALLERY_PHOTOS } from '../data/weddingData';
 import { OrnamentDivider } from './OrnamentDivider';
-import { HangingGarlands } from './FestiveDecor';
+import { HangingDhandaSet } from './HangingDhandaSet';
+import { BouncyLetters } from './BouncyLetters';
 
 export const GallerySection: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -92,7 +93,7 @@ export const GallerySection: React.FC = () => {
 
   return (
     <section className="relative py-24 sm:py-32 px-4 sm:px-8 overflow-hidden bg-[linear-gradient(175deg,#07808E_0%,#055662_55%,#033841_100%)] text-white">
-      <HangingGarlands />
+      <HangingDhandaSet />
 
       <div className="relative z-20 max-w-5xl mx-auto">
         <motion.div
@@ -100,13 +101,17 @@ export const GallerySection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7 }}
-          className="text-center max-w-2xl mx-auto mb-14 sm:mb-18"
+          className="text-center max-w-2xl mx-auto mb-14 sm:mb-18 px-12 sm:px-16"
         >
           <span className="font-display text-[11px] tracking-[0.32em] uppercase text-[#FFE082]">
             Captured Forever
           </span>
           <h2 className="mt-2 font-pop text-4xl sm:text-5xl md:text-6xl font-bold text-3d-teal">
-            Our Cherished Moments
+            <BouncyLetters
+              text="Our Cherished Moments"
+              stepDelay={0.032}
+              viewportTrigger
+            />
           </h2>
           <OrnamentDivider className="mt-5" />
         </motion.div>

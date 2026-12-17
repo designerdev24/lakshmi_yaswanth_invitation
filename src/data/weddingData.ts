@@ -1,3 +1,6 @@
+import brideImg from '../../assets/Bride.png';
+import groomImg from '../../assets/Groom.png';
+
 export interface WeddingEvent {
   id: string;
   dayLabel: string;
@@ -41,7 +44,7 @@ export const COUPLE_DATA = {
     title: 'The Bride',
     parents: 'Only Daughter of Sri Grandhi Srinivas & Smt. Padma Sudharani',
     hometown: 'Kakinada, Andhra Pradesh',
-    image: '/assets/Bride.png',
+    image: brideImg,
   },
   groom: {
     firstName: 'Yaswanth Sai Kishore',
@@ -49,7 +52,7 @@ export const COUPLE_DATA = {
     title: 'The Groom',
     parents: 'Only Son of Sri Alla Narasimha Rao & Smt. Padmavathi',
     hometown: 'Narsipatnam, Andhra Pradesh',
-    image: '/assets/Groom.png',
+    image: groomImg,
   },
   muhurtham: {
     title: 'The Sacred Sumuhurtham',

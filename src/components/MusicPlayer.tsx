@@ -59,67 +59,49 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlay = true }) => 
 
   return (
     <div className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 select-none">
-      <motion.div
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.3 }}
-        className="relative flex items-center gap-2.5 p-1.5 pr-3 rounded-full bg-[#062E2A]/85 backdrop-blur-xl border border-[#FFE082]/60 shadow-[0_14px_40px_rgba(0,0,0,0.45)]"
-      >
+      <div className="relative flex items-center justify-center">
+        {isPlaying && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full border border-[#FFE082]/75 animate-pulse-ring"
+          />
+        )}
+
         <motion.button
           type="button"
-          whileHover={{ scale: 1.06 }}
-          whileTap={{ scale: 0.94 }}
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.3 }}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.93 }}
           onClick={togglePlay}
           aria-label={isPlaying ? 'Pause wedding music' : 'Play wedding music'}
-          className="relative w-11 h-11 rounded-full bg-gradient-to-br from-[#F3D98B] via-[#D4AF37] to-[#9A7221] text-[#1C120B] flex items-center justify-center cursor-pointer overflow-hidden shadow-md"
+          title={isPlaying ? 'Pause music' : 'Play music'}
+          style={{
+            backdropFilter: 'blur(18px) saturate(1.45)',
+            WebkitBackdropFilter: 'blur(18px) saturate(1.45)',
+          }}
+          className={`group relative w-12 h-12 sm:w-13 sm:h-13 rounded-full flex items-center justify-center cursor-pointer overflow-hidden border-[1.5px] border-[#FFE8A3]/70 bg-[linear-gradient(145deg,rgba(255,248,220,0.28)_0%,rgba(14,122,101,0.34)_52%,rgba(6,53,41,0.48)_100%)] text-[#FFF5B8] transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFE8A3] ${
+            isPlaying
+              ? 'shadow-[0_14px_34px_rgba(0,0,0,0.34),0_0_24px_rgba(255,209,92,0.35),inset_0_1px_1px_rgba(255,255,255,0.55)]'
+              : 'shadow-[0_12px_30px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.5)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.35),0_0_20px_rgba(255,224,130,0.28),inset_0_1px_1px_rgba(255,255,255,0.6)]'
+          }`}
         >
-          <motion.div
-            animate={{ rotate: isPlaying ? 360 : 0 }}
-            transition={{ duration: 7, repeat: Infinity, ease: 'linear' }}
-            className="absolute inset-0 rounded-full border-2 border-dashed border-white/40 pointer-events-none"
+          {/* Specular glass dome sheen */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-1.5 top-1 h-1/2 rounded-full bg-gradient-to-b from-white/35 via-white/10 to-transparent"
           />
-          <span className="relative z-10">
+
+          <span className="relative z-10 flex items-center justify-center drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]">
             {isPlaying ? (
-              <Pause className="w-4 h-4 fill-current" />
+              <Pause className="w-5 h-5 fill-current" />
             ) : (
-              <Play className="w-4 h-4 fill-current ml-0.5" />
+              <Play className="w-5 h-5 fill-current ml-0.5" />
             )}
           </span>
         </motion.button>
-
-        <button
-          type="button"
-          onClick={togglePlay}
-          className="text-left cursor-pointer pr-1"
-        >
-          <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#F3D98B]">
-            {isPlaying ? 'Playing' : 'Music'}
-          </div>
-          <div className="flex items-end gap-0.5 h-3 mt-0.5">
-            {[0, 1, 2, 3].map((bar) => (
-              <motion.span
-                key={bar}
-                animate={
-                  isPlaying
-                    ? { height: ['4px', '12px', '5px', '10px', '4px'] }
-                    : { height: '4px' }
-                }
-                transition={
-                  isPlaying
-                    ? {
-                        duration: 1.1,
-                        repeat: Infinity,
-                        delay: bar * 0.18,
-                        ease: 'easeInOut',
-                      }
-                    : undefined
-                }
-                className="w-1 rounded-full bg-[#D4AF37]"
-              />
-            ))}
-          </div>
-        </button>
-      </motion.div>
+      </div>
     </div>
   );
 };

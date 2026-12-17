@@ -8,7 +8,9 @@ import {
 } from '../data/weddingData';
 import { OrnamentDivider } from './OrnamentDivider';
 import { Tilt3DCard } from './Tilt3DCard';
-import { HangingGarlands } from './FestiveDecor';
+import { HangingDhandaSet } from './HangingDhandaSet';
+import { BouncyLetters } from './BouncyLetters';
+import deepamLeavesImg from '../../assets/Deepam with Banana leaves.png';
 
 export const EventsTimelineSection: React.FC = () => {
   const [selectedEvent, setSelectedEvent] = useState<WeddingEvent | null>(null);
@@ -31,7 +33,7 @@ export const EventsTimelineSection: React.FC = () => {
 
   return (
     <section className="relative py-24 sm:py-32 px-4 sm:px-8 overflow-hidden bg-[linear-gradient(180deg,#FFF8E8_0%,#FCEFD1_100%)] text-[#2A1D17]">
-      <HangingGarlands />
+      <HangingDhandaSet />
 
       <div className="relative z-20 max-w-5xl mx-auto">
         <motion.div
@@ -39,13 +41,17 @@ export const EventsTimelineSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7 }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          className="text-center max-w-2xl mx-auto mb-16 px-12 sm:px-16"
         >
           <span className="font-display text-[11px] tracking-[0.3em] uppercase text-[#B45309] font-bold">
             Five Days of Festivities
           </span>
           <h2 className="mt-2 font-pop text-4xl sm:text-5xl md:text-6xl font-bold text-[#076B75]">
-            Wedding Celebrations
+            <BouncyLetters
+              text="Wedding Celebrations"
+              stepDelay={0.035}
+              viewportTrigger
+            />
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#5E4A3E] font-medium">
             Tap any celebration card to explore timings, dress-code vibes, Google Maps directions, and calendar invites.
@@ -166,78 +172,114 @@ export const EventsTimelineSection: React.FC = () => {
               exit={{ scale: 0.92, opacity: 0, y: 24 }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg rounded-[32px] ivory-card-luxury overflow-hidden shadow-2xl my-auto text-[#2A1D17]"
+              style={{
+                background:
+                  'linear-gradient(175deg, #FFCA05 0%, #FFB000 34%, #F58600 72%, #D65200 100%)',
+              }}
+              className="relative w-full max-w-lg rounded-[32px] border-[3px] border-[#FFE8A3] ring-1 ring-[#9A3412]/30 overflow-hidden shadow-[0_30px_80px_rgba(79,28,3,0.55),0_0_32px_rgba(255,232,163,0.3)] my-auto text-white"
             >
+              {/* Side Decor: Deepam with Banana Leaves on both corners */}
+              {(['left', 'right'] as const).map((side) => {
+                const isLeft = side === 'left';
+                return (
+                  <motion.div
+                    key={`${selectedEvent.id}-${side}`}
+                    initial={{ x: isLeft ? -48 : 48, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 140,
+                      damping: 18,
+                      delay: 0.08,
+                    }}
+                    className={`pointer-events-none absolute bottom-0 ${
+                      isLeft ? 'left-0' : 'right-0'
+                    } z-10 flex items-end`}
+                  >
+                    <img
+                      src={deepamLeavesImg}
+                      alt=""
+                      className={`h-[260px] sm:h-[310px] w-auto object-contain object-bottom ${
+                        isLeft ? '' : '-scale-x-100'
+                      } opacity-95 drop-shadow-[0_10px_20px_rgba(79,28,3,0.4)]`}
+                    />
+                  </motion.div>
+                );
+              })}
+
               <button
                 type="button"
                 onClick={() => setSelectedEvent(null)}
                 aria-label="Close ceremony details"
-                className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#9A2E07] border border-[#D97706]/40 flex items-center justify-center shadow-md cursor-pointer"
+                className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-[#0D4B12]/85 hover:bg-[#0D4B12] backdrop-blur-md text-[#FFF5B8] border border-[#FFE8A3]/70 flex items-center justify-center shadow-lg transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="relative h-64 sm:h-72 w-full bg-[#F3DFB8]">
-                <img
-                  src={selectedEvent.image}
-                  alt={selectedEvent.title}
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-6 right-6 text-white">
-                  <span className="font-display text-[10px] tracking-[0.24em] uppercase text-[#FFE082]">
-                    {selectedEvent.dayLabel} • {selectedEvent.dateDisplay}
-                  </span>
-                  <h3 className="font-pop text-3xl sm:text-4xl font-bold">
-                    {selectedEvent.title}
-                  </h3>
+              {/* Framed Event Header Image */}
+              <div className="relative z-20 px-5 pt-5 sm:px-7 sm:pt-7">
+                <div className="relative h-56 sm:h-64 w-full rounded-[22px] overflow-hidden border-2 border-[#FFE8A3]/80 bg-[#0D4B12]/30 shadow-[0_14px_32px_rgba(79,28,3,0.38)]">
+                  <img
+                    src={selectedEvent.image}
+                    alt={selectedEvent.title}
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#09360D]/90 via-[#09360D]/20 to-transparent" />
+                  <div className="absolute bottom-3.5 left-5 right-5 text-left text-white">
+                    <h3 className="font-pop text-3xl sm:text-4xl font-bold [text-shadow:0_2px_0_#0D4B12,0_6px_14px_rgba(0,0,0,0.45)]">
+                      {selectedEvent.title}
+                    </h3>
+                  </div>
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-5 text-center">
-                <p className="text-sm text-[#4F3B30] leading-relaxed">
+              {/* Theme-Matched Content Panel */}
+              <div className="relative z-20 p-5 sm:p-7 space-y-4 text-center">
+                <p className="rounded-2xl bg-[#0D4B12]/78 backdrop-blur-md border border-[#FFE8A3]/45 px-4 py-3 text-sm text-[#FFFBE6] leading-relaxed shadow-md">
                   {selectedEvent.description}
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                  <div className="rounded-2xl bg-white/75 border border-[#D97706]/30 p-3.5">
-                    <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#B45309] font-bold">
+                  <div className="rounded-2xl bg-[#0D4B12]/78 backdrop-blur-md border border-[#FFE8A3]/45 p-3.5 shadow-md">
+                    <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#FFE082] font-bold inline-flex items-center gap-1">
+                      <Clock className="w-3 h-3" />
                       Date &amp; Time
                     </div>
-                    <div className="mt-1 text-sm font-bold text-[#9A2E07]">
+                    <div className="mt-1 text-sm font-bold text-white">
                       {selectedEvent.dateDisplay}
                     </div>
-                    <div className="text-xs text-[#3D2B1F]">{selectedEvent.time}</div>
+                    <div className="text-xs text-[#FFF5C0]">{selectedEvent.time}</div>
                   </div>
 
-                  <div className="rounded-2xl bg-white/75 border border-[#D97706]/30 p-3.5">
-                    <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#B45309] font-bold inline-flex items-center gap-1">
+                  <div className="rounded-2xl bg-[#0D4B12]/78 backdrop-blur-md border border-[#FFE8A3]/45 p-3.5 shadow-md">
+                    <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#FFE082] font-bold inline-flex items-center gap-1">
                       <Sparkles className="w-3 h-3" />
                       Suggested Attire
                     </div>
-                    <div className="mt-1 text-sm font-bold text-[#076B75]">
+                    <div className="mt-1 text-sm font-bold text-white">
                       {selectedEvent.attire}
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-white/75 border border-[#D97706]/30 p-4 text-center">
-                  <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#B45309] font-bold">
+                <div className="rounded-2xl bg-[#0D4B12]/78 backdrop-blur-md border border-[#FFE8A3]/45 p-3.5 text-center shadow-md">
+                  <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#FFE082] font-bold inline-flex items-center gap-1">
+                    <MapPin className="w-3 h-3" />
                     Venue
                   </div>
-                  <div className="mt-1 text-sm font-semibold text-[#2A1D17]">
+                  <div className="mt-1 text-sm font-semibold text-white">
                     {selectedEvent.addressLines.join(', ')}
                   </div>
                 </div>
 
-                <OrnamentDivider tone="dark" />
+                <OrnamentDivider tone="gold" />
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <a
                     href={selectedEvent.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-3 px-5 rounded-full bg-[#076B75] hover:bg-[#05525A] text-white font-pop text-xs font-bold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-md transition-colors"
+                    className="flex-1 py-3 px-5 rounded-full bg-[linear-gradient(135deg,#11631A_0%,#0D4B12_100%)] hover:brightness-110 text-[#FFF8DC] border border-[#FFE8A3]/65 font-pop text-xs font-bold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(6,46,20,0.35)] transition-all"
                   >
                     <MapPin className="w-4 h-4 text-[#FFE082]" />
                     Get Directions
@@ -252,9 +294,9 @@ export const EventsTimelineSection: React.FC = () => {
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-3 px-5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white font-pop text-xs font-bold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-md transition-colors"
+                    className="flex-1 py-3 px-5 rounded-full bg-[linear-gradient(135deg,#FFF1A8_0%,#F59E0B_100%)] hover:brightness-105 text-[#3D1A04] border border-[#FFFBE6]/80 font-pop text-xs font-bold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-[0_10px_24px_rgba(92,28,0,0.3)] transition-all"
                   >
-                    <Calendar className="w-4 h-4 text-[#FFE082]" />
+                    <Calendar className="w-4 h-4 text-[#0D4B12]" />
                     Add to Calendar
                   </a>
                 </div>

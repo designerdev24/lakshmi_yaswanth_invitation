@@ -4,6 +4,7 @@ import { Heart, MapPin } from 'lucide-react';
 import { COUPLE_DATA } from '../data/weddingData';
 import { Tilt3DCard } from './Tilt3DCard';
 import { BrassLamp, HangingGarlands, SacredKalash } from './FestiveDecor';
+import { BouncyLetters } from './BouncyLetters';
 
 interface CoupleCardProps {
   badge: string;
@@ -111,7 +112,11 @@ export const CoupleSection: React.FC = () => {
             Two Hearts, One Forever
           </span>
           <h2 className="font-pop text-4xl sm:text-5xl md:text-6xl font-bold text-3d-teal">
-            Meet the Bride &amp; Groom
+            <BouncyLetters
+              text="Meet the Bride & Groom"
+              stepDelay={0.032}
+              viewportTrigger
+            />
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#E0F7FA]">
             Brought together by love, blessed by both families, and ready to begin their forever in Kakinada.

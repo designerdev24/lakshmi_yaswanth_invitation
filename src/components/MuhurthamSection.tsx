@@ -4,6 +4,7 @@ import { Calendar, Clock, MapPin, Sparkles } from 'lucide-react';
 import { buildGoogleCalendarUrl, COUPLE_DATA } from '../data/weddingData';
 import { Tilt3DCard } from './Tilt3DCard';
 import { BananaLeafFeast, HangingGarlands } from './FestiveDecor';
+import { BouncyLetters } from './BouncyLetters';
 
 export const MuhurthamSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -52,7 +53,11 @@ export const MuhurthamSection: React.FC = () => {
               </span>
 
               <h2 className="mt-4 font-pop text-4xl sm:text-5xl md:text-6xl font-bold text-3d-gold">
-                The Sacred Sumuhurtham
+                <BouncyLetters
+                  text="The Sacred Sumuhurtham"
+                  stepDelay={0.032}
+                  viewportTrigger
+                />
               </h2>
 
               <p className="mt-3 font-display text-sm sm:text-lg tracking-[0.16em] uppercase text-[#FFF3B8]">

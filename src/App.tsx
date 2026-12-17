@@ -4,8 +4,6 @@ import { LandingPortal } from './components/LandingPortal';
 import { FlowerShower } from './components/FlowerShower';
 import { HeroSection } from './components/HeroSection';
 import { ScratchDateCard } from './components/ScratchDateCard';
-import { CoupleSection } from './components/CoupleSection';
-import { MuhurthamSection } from './components/MuhurthamSection';
 import { EventsTimelineSection } from './components/EventsTimelineSection';
 import { GallerySection } from './components/GallerySection';
 import { FooterSection } from './components/FooterSection';
@@ -38,7 +36,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative w-full min-h-screen bg-[#466D13] text-white overflow-x-hidden">
+    <div className="relative w-full min-h-screen bg-[#466D13] text-white overflow-x-clip">
       {/* Top Gold Foil Scroll Progress Indicator */}
       {!showLanding && (
         <motion.div
@@ -65,8 +63,6 @@ export default function App() {
 
           <HeroSection animateEntrance={heroAnimate} />
           <ScratchDateCard />
-          <CoupleSection />
-          <MuhurthamSection />
           <EventsTimelineSection />
           <GallerySection />
           <FooterSection />
