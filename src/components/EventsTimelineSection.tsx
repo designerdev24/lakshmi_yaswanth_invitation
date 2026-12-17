@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
-import { Calendar, Clock, MapPin, Sparkles, X, ArrowUpRight } from 'lucide-react';
+import { Calendar, Clock, MapPin, X, ArrowUpRight } from 'lucide-react';
 import {
   buildGoogleCalendarUrl,
   WEDDING_EVENTS,
@@ -235,31 +235,15 @@ export const EventsTimelineSection: React.FC = () => {
 
               {/* Theme-Matched Content Panel */}
               <div className="relative z-20 p-5 sm:p-7 space-y-4 text-center">
-                <p className="rounded-2xl bg-[#0D4B12]/78 backdrop-blur-md border border-[#FFE8A3]/45 px-4 py-3 text-sm text-[#FFFBE6] leading-relaxed shadow-md">
-                  {selectedEvent.description}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                  <div className="rounded-2xl bg-[#0D4B12]/78 backdrop-blur-md border border-[#FFE8A3]/45 p-3.5 shadow-md">
-                    <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#FFE082] font-bold inline-flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      Date &amp; Time
-                    </div>
-                    <div className="mt-1 text-sm font-bold text-white">
-                      {selectedEvent.dateDisplay}
-                    </div>
-                    <div className="text-xs text-[#FFF5C0]">{selectedEvent.time}</div>
+                <div className="rounded-2xl bg-[#0D4B12]/78 backdrop-blur-md border border-[#FFE8A3]/45 p-3.5 text-center shadow-md">
+                  <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#FFE082] font-bold inline-flex items-center gap-1">
+                    <Clock className="w-3 h-3" />
+                    Date &amp; Time
                   </div>
-
-                  <div className="rounded-2xl bg-[#0D4B12]/78 backdrop-blur-md border border-[#FFE8A3]/45 p-3.5 shadow-md">
-                    <div className="text-[10px] font-display tracking-[0.2em] uppercase text-[#FFE082] font-bold inline-flex items-center gap-1">
-                      <Sparkles className="w-3 h-3" />
-                      Suggested Attire
-                    </div>
-                    <div className="mt-1 text-sm font-bold text-white">
-                      {selectedEvent.attire}
-                    </div>
+                  <div className="mt-1 text-sm font-bold text-white">
+                    {selectedEvent.dateDisplay}
                   </div>
+                  <div className="text-xs text-[#FFF5C0]">{selectedEvent.time}</div>
                 </div>
 
                 <div className="rounded-2xl bg-[#0D4B12]/78 backdrop-blur-md border border-[#FFE8A3]/45 p-3.5 text-center shadow-md">

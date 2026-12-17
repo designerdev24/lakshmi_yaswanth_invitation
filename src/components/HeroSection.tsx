@@ -164,58 +164,58 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   });
 
   useMotionValueEvent(smoothProgress, 'change', (latest) => {
-    if (latest >= 0.17 && latest <= 0.64) {
+    if (latest >= 0.24 && latest <= 0.66) {
       if (!brideTitleActive) setBrideTitleActive(true);
-    } else if (latest < 0.11 || latest > 0.70) {
+    } else if (latest < 0.16 || latest > 0.72) {
       if (brideTitleActive) setBrideTitleActive(false);
     }
 
-    if (latest >= 0.66) {
+    if (latest >= 0.69) {
       if (!groomTitleActive) setGroomTitleActive(true);
-    } else if (latest < 0.58) {
+    } else if (latest < 0.61) {
       if (groomTitleActive) setGroomTitleActive(false);
     }
   });
 
-  // 1. Hero exit transforms (0.00 -> 0.19)
-  const heroThoranamY = useTransform(smoothProgress, [0, 0.17], ['0%', '-125%']);
-  const heroThoranamOpacity = useTransform(smoothProgress, [0.08, 0.18], [1, 0]);
-  const heroLeftLeafX = useTransform(smoothProgress, [0.01, 0.17], ['0%', '-115%']);
-  const heroRightLeafX = useTransform(smoothProgress, [0.01, 0.17], ['0%', '115%']);
-  const heroLeavesOpacity = useTransform(smoothProgress, [0.07, 0.17], [1, 0]);
-  const heroNamesY = useTransform(smoothProgress, [0.01, 0.15], [0, -28]);
-  const heroNamesOpacity = useTransform(smoothProgress, [0.01, 0.14], [1, 0]);
-  const heroCoupleScale = useTransform(smoothProgress, [0.01, 0.19], [1, 1.38]);
-  const heroCoupleOpacity = useTransform(smoothProgress, [0.03, 0.18], [1, 0]);
+  // 1. Hero hold (0.00 -> 0.11) -> exit (0.11 -> 0.25)
+  const heroThoranamY = useTransform(smoothProgress, [0.11, 0.24], ['0%', '-125%']);
+  const heroThoranamOpacity = useTransform(smoothProgress, [0.16, 0.25], [1, 0]);
+  const heroLeftLeafX = useTransform(smoothProgress, [0.11, 0.24], ['0%', '-115%']);
+  const heroRightLeafX = useTransform(smoothProgress, [0.11, 0.24], ['0%', '115%']);
+  const heroLeavesOpacity = useTransform(smoothProgress, [0.15, 0.24], [1, 0]);
+  const heroNamesY = useTransform(smoothProgress, [0.11, 0.22], [0, -28]);
+  const heroNamesOpacity = useTransform(smoothProgress, [0.11, 0.21], [1, 0]);
+  const heroCoupleScale = useTransform(smoothProgress, [0.11, 0.25], [1, 1.38]);
+  const heroCoupleOpacity = useTransform(smoothProgress, [0.13, 0.25], [1, 0]);
 
-  // 2. Meet The Bride transforms: title alone (0.17 -> 0.30), reveal (0.30 -> 0.48), exit (0.54 -> 0.68)
+  // 2. Meet The Bride: title alone (0.24 -> 0.34), reveal (0.34 -> 0.46), hold (0.46 -> 0.58), exit (0.58 -> 0.70)
   const brideTransforms: RevealStageTransforms = {
-    thoranamY: useTransform(smoothProgress, [0.30, 0.44, 0.54, 0.66], ['-115%', '0%', '0%', '-125%']),
-    thoranamOpacity: useTransform(smoothProgress, [0.30, 0.38, 0.58, 0.66], [0, 1, 1, 0]),
-    leftLeafX: useTransform(smoothProgress, [0.32, 0.46, 0.54, 0.66], ['-105%', '0%', '0%', '-115%']),
-    rightLeafX: useTransform(smoothProgress, [0.32, 0.46, 0.54, 0.66], ['105%', '0%', '0%', '115%']),
-    leavesOpacity: useTransform(smoothProgress, [0.32, 0.40, 0.58, 0.66], [0, 1, 1, 0]),
-    titleOpacity: useTransform(smoothProgress, [0.16, 0.21, 0.54, 0.64], [0, 1, 1, 0]),
-    titleY: useTransform(smoothProgress, [0.30, 0.45, 0.54, 0.64], [84, 0, 0, -28]),
-    titleScale: useTransform(smoothProgress, [0.30, 0.45], [1.14, 0.90]),
-    imageScale: useTransform(smoothProgress, [0.33, 0.48, 0.55, 0.68], [1.42, 1, 1, 1.38]),
-    imageY: useTransform(smoothProgress, [0.33, 0.48], [28, 0]),
-    imageOpacity: useTransform(smoothProgress, [0.33, 0.41, 0.57, 0.67], [0, 1, 1, 0]),
+    thoranamY: useTransform(smoothProgress, [0.34, 0.45, 0.58, 0.69], ['-115%', '0%', '0%', '-125%']),
+    thoranamOpacity: useTransform(smoothProgress, [0.34, 0.41, 0.62, 0.69], [0, 1, 1, 0]),
+    leftLeafX: useTransform(smoothProgress, [0.35, 0.46, 0.58, 0.69], ['-105%', '0%', '0%', '-115%']),
+    rightLeafX: useTransform(smoothProgress, [0.35, 0.46, 0.58, 0.69], ['105%', '0%', '0%', '115%']),
+    leavesOpacity: useTransform(smoothProgress, [0.35, 0.42, 0.62, 0.69], [0, 1, 1, 0]),
+    titleOpacity: useTransform(smoothProgress, [0.23, 0.27, 0.58, 0.67], [0, 1, 1, 0]),
+    titleY: useTransform(smoothProgress, [0.34, 0.45, 0.58, 0.67], [84, 0, 0, -28]),
+    titleScale: useTransform(smoothProgress, [0.34, 0.45], [1.14, 0.90]),
+    imageScale: useTransform(smoothProgress, [0.36, 0.47, 0.58, 0.70], [1.42, 1, 1, 1.38]),
+    imageY: useTransform(smoothProgress, [0.36, 0.47], [28, 0]),
+    imageOpacity: useTransform(smoothProgress, [0.36, 0.43, 0.61, 0.70], [0, 1, 1, 0]),
   };
 
-  // 3. Meet The Groom transforms: title alone (0.66 -> 0.78), reveal (0.78 -> 0.95), hold (0.95 -> 1.00)
+  // 3. Meet The Groom: title alone (0.69 -> 0.78), reveal (0.78 -> 0.89), hold (0.89 -> 1.00)
   const groomTransforms: RevealStageTransforms = {
-    thoranamY: useTransform(smoothProgress, [0.78, 0.91], ['-115%', '0%']),
-    thoranamOpacity: useTransform(smoothProgress, [0.78, 0.85], [0, 1]),
-    leftLeafX: useTransform(smoothProgress, [0.80, 0.92], ['-105%', '0%']),
-    rightLeafX: useTransform(smoothProgress, [0.80, 0.92], ['105%', '0%']),
-    leavesOpacity: useTransform(smoothProgress, [0.80, 0.87], [0, 1]),
-    titleOpacity: useTransform(smoothProgress, [0.65, 0.70], [0, 1]),
-    titleY: useTransform(smoothProgress, [0.78, 0.91], [84, 0]),
-    titleScale: useTransform(smoothProgress, [0.78, 0.91], [1.14, 0.90]),
-    imageScale: useTransform(smoothProgress, [0.81, 0.95], [1.42, 1]),
-    imageY: useTransform(smoothProgress, [0.81, 0.95], [28, 0]),
-    imageOpacity: useTransform(smoothProgress, [0.81, 0.88], [0, 1]),
+    thoranamY: useTransform(smoothProgress, [0.78, 0.88], ['-115%', '0%']),
+    thoranamOpacity: useTransform(smoothProgress, [0.78, 0.84], [0, 1]),
+    leftLeafX: useTransform(smoothProgress, [0.79, 0.89], ['-105%', '0%']),
+    rightLeafX: useTransform(smoothProgress, [0.79, 0.89], ['105%', '0%']),
+    leavesOpacity: useTransform(smoothProgress, [0.79, 0.85], [0, 1]),
+    titleOpacity: useTransform(smoothProgress, [0.68, 0.72], [0, 1]),
+    titleY: useTransform(smoothProgress, [0.78, 0.88], [84, 0]),
+    titleScale: useTransform(smoothProgress, [0.78, 0.88], [1.14, 0.90]),
+    imageScale: useTransform(smoothProgress, [0.80, 0.90], [1.42, 1]),
+    imageY: useTransform(smoothProgress, [0.80, 0.90], [28, 0]),
+    imageOpacity: useTransform(smoothProgress, [0.80, 0.86], [0, 1]),
   };
 
   return (
@@ -225,7 +225,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         background:
           'radial-gradient(circle at 50% 35%, #FBDD33 0%, #F1CC17 26%, #4E8120 62%, #466D13 100%)',
       }}
-      className="relative w-full h-[460dvh] select-none"
+      className="relative w-full h-[600dvh] select-none"
     >
       <div className="sticky top-0 h-[100dvh] w-full flex justify-center overflow-hidden">
         {/* Background Gradient Bloom Reveal */}
