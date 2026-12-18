@@ -135,10 +135,7 @@ export const EventsTimelineSection: React.FC = () => {
                               </div>
                             </div>
 
-                            <div className="mt-4 pt-3 border-t border-[#D97706]/20 flex items-center justify-between">
-                              <span className="text-[11px] font-semibold text-[#076B75] truncate pr-2">
-                                {ev.attire}
-                              </span>
+                            <div className="mt-4 pt-3 border-t border-[#D97706]/20 flex items-center justify-end">
                               <span className="inline-flex items-center gap-1 text-[11px] font-pop font-bold uppercase text-[#9A2E07] shrink-0">
                                 Open
                                 <ArrowUpRight className="w-3.5 h-3.5" />

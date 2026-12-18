@@ -19,7 +19,7 @@ interface TimelineItemData {
 const VENUE_MAP_URL =
   'https://www.google.com/maps/search/?api=1&query=Kapu+Kalyana+Mandapam+Bhavani+Nagar+RR+Nagar+Kakinada';
 const BRIDE_RESIDENCE_MAP_URL =
-  'https://www.google.com/maps/search/?api=1&query=Kakinada+Andhra+Pradesh';
+  'https://maps.app.goo.gl/T7SMGKCB4Ka5NLMB7';
 
 const TIMELINE_EVENTS: TimelineItemData[] = [
   {

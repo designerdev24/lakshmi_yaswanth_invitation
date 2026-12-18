@@ -69,7 +69,7 @@ export const FooterSection: React.FC = () => {
         {/* Couple Names */}
         <p className="font-pop text-2xl sm:text-3xl font-bold text-white tracking-wide [text-shadow:2px_2px_0_#15803D,0_5px_14px_rgba(92,16,0,0.4)]">
           <BouncyLetters
-            text="Deepthi & Kishore"
+            text="Deepthi & Yeshwanth"
             stepDelay={0.035}
             viewportTrigger
           />
@@ -128,7 +128,7 @@ export const FooterSection: React.FC = () => {
         </button>
 
         <p className="mt-6 inline-flex items-center gap-1.5 text-[11px] text-[#FFE8D1] tracking-wider uppercase">
-          Made with <Heart className="w-3.5 h-3.5 text-white fill-current" /> for Deepthi &amp; Kishore
+          Made with <Heart className="w-3.5 h-3.5 text-white fill-current" /> for Deepthi &amp; Yeshwanth
         </p>
       </motion.div>
     </footer>

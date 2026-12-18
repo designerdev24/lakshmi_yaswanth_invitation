@@ -1,5 +1,18 @@
 import brideImg from '../../assets/Bride.png';
 import groomImg from '../../assets/Groom.png';
+import esd4207Img from '../../assets/gallery_images/ESD_4207 1.png';
+import esd4233Img from '../../assets/gallery_images/ESD_4233 1.png';
+import esd4256Img from '../../assets/gallery_images/ESD_4256 1.png';
+import esd4309Img from '../../assets/gallery_images/ESD_4309 1.png';
+import nds08767Img from '../../assets/gallery_images/NDS08767.JPG 1.webp';
+import nds08773Img from '../../assets/gallery_images/NDS08773.JPG 1.webp';
+import nds08994Img from '../../assets/gallery_images/NDS08994.JPG 1.webp';
+import nds08996Img from '../../assets/gallery_images/NDS08996.JPG 1.webp';
+import nds09091Img from '../../assets/gallery_images/NDS09091.JPG 1.webp';
+import nds09140Img from '../../assets/gallery_images/NDS09140.JPG 1.webp';
+import nds09255Img from '../../assets/gallery_images/NDS09255.JPG 1.webp';
+import nds09558Img from '../../assets/gallery_images/NDS09558.JPG 1.webp';
+import nds09567Img from '../../assets/gallery_images/NDS09567.JPG 1.webp';
 
 export interface WeddingEvent {
   id: string;
@@ -23,15 +36,15 @@ export interface GalleryPhoto {
   id: string;
   src: string;
   alt: string;
-  caption: string;
-  aspect: 'landscape' | 'portrait' | 'square';
+  bentoClass: string;
+  objectPositionClass?: string;
 }
 
 export const VENUE_MAP_URL =
   'https://www.google.com/maps/search/?api=1&query=Kapu+Kalyana+Mandapam+Bhavani+Nagar+RR+Nagar+Kakinada';
 
 export const BRIDE_RESIDENCE_MAP_URL =
-  'https://www.google.com/maps/search/?api=1&query=Kakinada+Andhra+Pradesh';
+  'https://maps.app.goo.gl/T7SMGKCB4Ka5NLMB7';
 
 export const COUPLE_DATA = {
   familyName: 'The Grandhi Family',
@@ -47,8 +60,8 @@ export const COUPLE_DATA = {
     image: brideImg,
   },
   groom: {
-    firstName: 'Yaswanth Sai Kishore',
-    shortName: 'Yaswanth',
+    firstName: 'Yeshwanth',
+    shortName: 'Yeshwanth',
     title: 'The Groom',
     parents: 'Only Son of Sri Alla Narasimha Rao & Smt. Padmavathi',
     hometown: 'Narsipatnam, Andhra Pradesh',
@@ -179,66 +192,94 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: '1',
-    src: '/assets/gallery_images/NDS08994.JPG%201.webp',
-    alt: 'Lakshmi and Yaswanth portrait 1',
-    caption: 'Forever Begins Here',
-    aspect: 'landscape',
+    src: nds08994Img,
+    alt: 'Deepthi and Yeshwanth ceremony portrait 1',
+    bentoClass: 'col-span-2 row-span-1 md:col-span-2 md:row-span-2',
+    objectPositionClass: 'object-center',
   },
   {
     id: '2',
-    src: '/assets/gallery_images/NDS08767.JPG%201.webp',
-    alt: 'Lakshmi and Yaswanth portrait 2',
-    caption: 'Quiet Glances',
-    aspect: 'portrait',
+    src: esd4207Img,
+    alt: 'Deepthi traditional ceremony portrait 1',
+    bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
+    objectPositionClass: 'object-[50%_18%]',
   },
   {
     id: '3',
-    src: '/assets/gallery_images/NDS08773.JPG%201.webp',
-    alt: 'Lakshmi and Yaswanth portrait 3',
-    caption: 'Grace & Joy',
-    aspect: 'portrait',
+    src: esd4233Img,
+    alt: 'Deepthi traditional ceremony portrait 2',
+    bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
+    objectPositionClass: 'object-[50%_18%]',
   },
   {
     id: '4',
-    src: '/assets/gallery_images/NDS09140.JPG%201.webp',
-    alt: 'Lakshmi and Yaswanth portrait 4',
-    caption: 'Written in the Stars',
-    aspect: 'landscape',
+    src: nds08767Img,
+    alt: 'Deepthi and Yeshwanth portrait 2',
+    bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
+    objectPositionClass: 'object-[50%_18%]',
   },
   {
     id: '5',
-    src: '/assets/gallery_images/NDS08996.JPG%201.webp',
-    alt: 'Lakshmi and Yaswanth portrait 5',
-    caption: 'Timeless Elegance',
-    aspect: 'portrait',
+    src: nds09140Img,
+    alt: 'Deepthi and Yeshwanth family portrait 1',
+    bentoClass: 'col-span-2 row-span-1 md:col-span-2 md:row-span-1',
+    objectPositionClass: 'object-[50%_22%]',
   },
   {
     id: '6',
-    src: '/assets/gallery_images/NDS09091.JPG%201.webp',
-    alt: 'Lakshmi and Yaswanth portrait 6',
-    caption: 'Hand in Hand',
-    aspect: 'portrait',
+    src: esd4256Img,
+    alt: 'Deepthi traditional ceremony portrait 3',
+    bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
+    objectPositionClass: 'object-[50%_18%]',
   },
   {
     id: '7',
-    src: '/assets/gallery_images/NDS09255.JPG%201.webp',
-    alt: 'Lakshmi and Yaswanth portrait 7',
-    caption: 'Golden Hour Promise',
-    aspect: 'landscape',
+    src: nds08773Img,
+    alt: 'Deepthi and Yeshwanth portrait 3',
+    bentoClass: 'col-span-1 row-span-1 md:col-span-1 md:row-span-1',
+    objectPositionClass: 'object-[50%_20%]',
   },
   {
     id: '8',
-    src: '/assets/gallery_images/NDS09558.JPG%201.webp',
-    alt: 'Lakshmi and Yaswanth portrait 8',
-    caption: 'Shared Laughter',
-    aspect: 'portrait',
+    src: nds08996Img,
+    alt: 'Deepthi and Yeshwanth portrait 4',
+    bentoClass: 'col-span-1 row-span-1 md:col-span-1 md:row-span-1',
+    objectPositionClass: 'object-[50%_20%]',
   },
   {
     id: '9',
-    src: '/assets/gallery_images/NDS09567.JPG%201.webp',
-    alt: 'Lakshmi and Yaswanth portrait 9',
-    caption: 'Two Hearts, One Story',
-    aspect: 'portrait',
+    src: nds09091Img,
+    alt: 'Deepthi and Yeshwanth portrait 5',
+    bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
+    objectPositionClass: 'object-[50%_18%]',
+  },
+  {
+    id: '10',
+    src: nds09255Img,
+    alt: 'Deepthi and Yeshwanth family portrait 2',
+    bentoClass: 'col-span-2 row-span-1 md:col-span-2 md:row-span-2',
+    objectPositionClass: 'object-[50%_22%]',
+  },
+  {
+    id: '11',
+    src: esd4309Img,
+    alt: 'Deepthi with mother portrait',
+    bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
+    objectPositionClass: 'object-[50%_22%]',
+  },
+  {
+    id: '12',
+    src: nds09558Img,
+    alt: 'Deepthi and Yeshwanth couple portrait',
+    bentoClass: 'col-span-1 row-span-2 md:col-span-2 md:row-span-2',
+    objectPositionClass: 'object-[50%_18%]',
+  },
+  {
+    id: '13',
+    src: nds09567Img,
+    alt: 'Deepthi bridal portrait',
+    bentoClass: 'col-span-1 row-span-2 md:col-span-2 md:row-span-2',
+    objectPositionClass: 'object-[50%_18%]',
   },
 ];
 
