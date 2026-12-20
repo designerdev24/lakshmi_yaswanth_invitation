@@ -1,9 +1,5 @@
 import brideImg from '../../assets/Bride.png';
 import groomImg from '../../assets/Groom.png';
-import esd4207Img from '../../assets/gallery_images/ESD_4207 1.png';
-import esd4233Img from '../../assets/gallery_images/ESD_4233 1.png';
-import esd4256Img from '../../assets/gallery_images/ESD_4256 1.png';
-import esd4309Img from '../../assets/gallery_images/ESD_4309 1.png';
 import nds08767Img from '../../assets/gallery_images/NDS08767.JPG 1.webp';
 import nds08773Img from '../../assets/gallery_images/NDS08773.JPG 1.webp';
 import nds08994Img from '../../assets/gallery_images/NDS08994.JPG 1.webp';
@@ -199,83 +195,55 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: '2',
-    src: esd4207Img,
-    alt: 'Deepthi traditional ceremony portrait 1',
-    bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
-    objectPositionClass: 'object-[50%_18%]',
-  },
-  {
-    id: '3',
-    src: esd4233Img,
-    alt: 'Deepthi traditional ceremony portrait 2',
-    bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
-    objectPositionClass: 'object-[50%_18%]',
-  },
-  {
-    id: '4',
     src: nds08767Img,
     alt: 'Deepthi and Yeshwanth portrait 2',
     bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
     objectPositionClass: 'object-[50%_18%]',
   },
   {
-    id: '5',
+    id: '3',
+    src: nds08773Img,
+    alt: 'Deepthi and Yeshwanth portrait 3',
+    bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
+    objectPositionClass: 'object-[50%_18%]',
+  },
+  {
+    id: '4',
     src: nds09140Img,
     alt: 'Deepthi and Yeshwanth family portrait 1',
     bentoClass: 'col-span-2 row-span-1 md:col-span-2 md:row-span-1',
     objectPositionClass: 'object-[50%_22%]',
   },
   {
-    id: '6',
-    src: esd4256Img,
-    alt: 'Deepthi traditional ceremony portrait 3',
+    id: '5',
+    src: nds08996Img,
+    alt: 'Deepthi and Yeshwanth portrait 4',
     bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
     objectPositionClass: 'object-[50%_18%]',
   },
   {
-    id: '7',
-    src: nds08773Img,
-    alt: 'Deepthi and Yeshwanth portrait 3',
-    bentoClass: 'col-span-1 row-span-1 md:col-span-1 md:row-span-1',
-    objectPositionClass: 'object-[50%_20%]',
-  },
-  {
-    id: '8',
-    src: nds08996Img,
-    alt: 'Deepthi and Yeshwanth portrait 4',
-    bentoClass: 'col-span-1 row-span-1 md:col-span-1 md:row-span-1',
-    objectPositionClass: 'object-[50%_20%]',
-  },
-  {
-    id: '9',
+    id: '6',
     src: nds09091Img,
     alt: 'Deepthi and Yeshwanth portrait 5',
     bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
     objectPositionClass: 'object-[50%_18%]',
   },
   {
-    id: '10',
+    id: '7',
     src: nds09255Img,
     alt: 'Deepthi and Yeshwanth family portrait 2',
-    bentoClass: 'col-span-2 row-span-1 md:col-span-2 md:row-span-2',
+    bentoClass: 'col-span-2 row-span-1 md:col-span-2 md:row-span-1',
     objectPositionClass: 'object-[50%_22%]',
   },
   {
-    id: '11',
-    src: esd4309Img,
-    alt: 'Deepthi with mother portrait',
-    bentoClass: 'col-span-1 row-span-2 md:col-span-1 md:row-span-2',
-    objectPositionClass: 'object-[50%_22%]',
-  },
-  {
-    id: '12',
+    id: '8',
     src: nds09558Img,
     alt: 'Deepthi and Yeshwanth couple portrait',
     bentoClass: 'col-span-1 row-span-2 md:col-span-2 md:row-span-2',
     objectPositionClass: 'object-[50%_18%]',
   },
   {
-    id: '13',
+    id: '9',
     src: nds09567Img,
     alt: 'Deepthi bridal portrait',
     bentoClass: 'col-span-1 row-span-2 md:col-span-2 md:row-span-2',
